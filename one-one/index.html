@@ -1,0 +1,432 @@
+<!doctype html>
+<!--
+ДЕМО-САЙТ showroom одягу ONE:ONE, Львів. Ціна демо-концепту: $347.
+ЧЕСНІСТЬ ДЕМО: ціни, розміри, назви брендів, відгуки й контакти — демонстраційні приклади,
+перед публікацією замінити на реальні дані магазину.
+ФОТО-ПРИКЛАДКИ (Pexels, НЕ власні фото цього бізнесу; замінити на фото клієнта):
+- Образ / костюм: https://www.pexels.com/photo/1926769/ | Зал showroom: https://www.pexels.com/photo/1488463/
+- Рейли й вішаки: https://www.pexels.com/photo/1884584/ , https://www.pexels.com/photo/996329/ , https://www.pexels.com/photo/3965545/
+- Інтер'єр: https://www.pexels.com/photo/5705055/ , https://www.pexels.com/photo/7679720/
+- Каталог і lookbook: Pexels photo ID вказано в підписі під кожним фото (images.pexels.com/photos/<id>/).
+-->
+<html lang="uk"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONE:ONE — showroom одягу у Львові · 50+ брендів</title>
+<meta name="description" content="ONE:ONE — преміум showroom одягу у Львові: 50+ брендів, каталог із цінами й розмірами, lookbook і бронювання примірки. Демо-концепт $347.">
+<style>
+:root{--bg:#fffaf7;--paper:#fff;--ink:#211a18;--mut:#7a6a64;--coral:#ff5347;--coral2:#ff8a5c;--rose:#ffe3da;--sand:#f6e8de;--gold:#c99a5b;--dark:#241d1b;--line:#f0ddd2;--r:22px;--shadow:0 24px 50px rgba(160,60,40,.16),0 6px 16px rgba(60,30,20,.08)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.5}
+::selection{background:var(--coral);color:#fff}
+a{color:inherit}img{display:block;max-width:100%}
+h1,h2,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
+/* ===== живий фон з глибиною: подіум у перспективі + стрічки тканини + уламки на різній глибині ===== */
+.scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;perspective:1000px;
+ background:radial-gradient(55% 42% at 8% 0%,#ffd9cd 0,transparent 62%),radial-gradient(48% 38% at 96% 12%,#ffe9d6 0,transparent 60%),radial-gradient(60% 46% at 50% 112%,#ffd2c4 0,transparent 65%),linear-gradient(165deg,#fffdfb,#fff3ec 55%,#ffe9df)}
+.scene .floor{position:absolute;left:-30%;right:-30%;bottom:-24%;height:56%;
+ background:linear-gradient(rgba(255,83,71,.20) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,83,71,.16) 1.5px,transparent 1.5px);
+ background-size:72px 72px;transform:rotateX(66deg);transform-origin:bottom;opacity:.5;
+ -webkit-mask-image:linear-gradient(transparent,#000 42%);mask-image:linear-gradient(transparent,#000 42%);
+ animation:floorMove 9s linear infinite}
+@keyframes floorMove{to{background-position:0 72px,0 0}}
+.scene .ribbon{position:absolute;width:130vw;height:120px;left:-15vw;transform:rotate(-14deg);filter:blur(2px);opacity:.55;
+ background:linear-gradient(90deg,transparent,#ffb59d88 22%,#ff534766 48%,#ffd9c988 72%,transparent);animation:ribbonDrift 16s ease-in-out infinite alternate}
+.scene .r1{top:6%}.scene .r2{top:46%;height:70px;opacity:.35;animation-duration:21s;animation-delay:-7s}
+.scene .r3{top:82%;height:150px;opacity:.4;animation-duration:18s;animation-delay:-3s}
+@keyframes ribbonDrift{to{transform:rotate(-11deg) translate3d(4vw,-26px,0)}}
+.scene .shard{position:absolute;background:linear-gradient(150deg,#ffffffcc,#ffb59d99 45%,#ff534755);
+ box-shadow:inset 0 2px 8px #fff,inset -12px -14px 26px rgba(200,70,50,.25),0 30px 50px rgba(170,70,50,.18);
+ clip-path:polygon(18% 0,100% 12%,82% 100%,0 84%);animation:shardFloat 13s ease-in-out infinite alternate;will-change:transform}
+.scene .s1{width:210px;height:290px;left:-70px;top:14%;opacity:.55;transform:translate3d(calc(var(--mx,0)*14px),calc(var(--my,0)*10px + var(--sy,0)*-.05px),0)}
+.scene .s2{width:130px;height:190px;right:3%;top:9%;opacity:.7;animation-delay:-4s;transform:translate3d(calc(var(--mx,0)*-22px),calc(var(--my,0)*-14px + var(--sy,0)*-.09px),0)}
+.scene .s3{width:92px;height:92px;right:15%;bottom:16%;opacity:.6;animation-delay:-8s;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.scene .s4{width:260px;height:170px;left:36%;bottom:-90px;opacity:.35;animation-delay:-6s}
+.scene .s5{width:64px;height:110px;left:11%;bottom:24%;opacity:.65;animation-delay:-2s}
+@keyframes shardFloat{to{margin-top:-30px;rotate:5deg}}
+.scene .rail{position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(transparent,rgba(255,83,71,.28),transparent)}
+.scene .rail.a{left:6%}.scene .rail.b{left:94%}.scene .rail.c{left:50%;opacity:.5}
+/* ===== каркас ===== */
+.wrap{max-width:1180px;margin:auto;padding:0 clamp(16px,4.5vw,44px) 64px}
+header{position:static;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+ padding:16px clamp(16px,4.5vw,44px);max-width:1180px;margin:auto}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none}
+.mono{width:56px;height:56px;flex:none;filter:drop-shadow(0 12px 22px rgba(255,83,71,.35));animation:monoFloat 6s ease-in-out infinite}
+@keyframes monoFloat{50%{transform:translateY(-5px) rotate(-3deg)}}
+.brand b{font-family:Georgia,serif;font-size:26px;letter-spacing:.06em;display:block;line-height:1}
+.brand b i{color:var(--coral);font-style:normal}
+.brand small{color:var(--mut);letter-spacing:.24em;text-transform:uppercase;font-size:10.5px}
+nav{display:flex;gap:20px;font-size:14.5px;font-weight:600;flex-wrap:wrap}
+nav a{text-decoration:none;color:#57463f;position:relative;padding:4px 0}
+nav a:after{content:"";position:absolute;left:0;bottom:0;height:2.5px;width:0;background:linear-gradient(90deg,var(--coral),var(--coral2));border-radius:2px;transition:width .3s}
+nav a:hover{color:var(--coral)}nav a:hover:after{width:100%}
+.head-cta{display:flex;gap:10px;align-items:center}
+.price-tag{background:var(--dark);color:#ffd9c9;font-weight:800;padding:9px 15px;border-radius:999px;font-size:13.5px;box-shadow:var(--shadow)}
+.price-tag b{color:#fff}
+/* категорії зверху — НЕ липкі */
+.cats{position:static;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:6px clamp(16px,4.5vw,44px) 2px;max-width:1180px;margin:auto}
+.cats button{font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;padding:11px 20px;border-radius:999px;
+ border:1.5px solid var(--line);background:#ffffffd9;color:#57463f;box-shadow:0 8px 20px rgba(160,60,40,.08);transition:.25s}
+.cats button:hover{transform:translateY(-2px);border-color:var(--coral);color:var(--coral)}
+.cats button.on{background:linear-gradient(120deg,var(--coral),var(--coral2));color:#fff;border-color:transparent;box-shadow:0 14px 28px rgba(255,83,71,.35)}
+/* ===== hero ===== */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,4vw,48px);align-items:center;padding:clamp(30px,5.5vw,64px) 0 30px}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 16px;border:1.5px solid #ffc4b2;background:#fff;border-radius:999px;
+ color:#c93a2e;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 8px 20px rgba(160,60,40,.1)}
+.badge .pulse{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.45}}
+h1{font-size:clamp(40px,6.2vw,74px);line-height:1.02;margin:18px 0 16px}
+h1 .shine{background:linear-gradient(100deg,var(--ink) 20%,var(--coral) 45%,var(--gold) 60%,var(--ink) 85%);background-size:220% auto;
+ -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6.5s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+.sub{color:#6b564d;font-size:clamp(16px,2vw,19px);line-height:1.65;max-width:33em}
+.cta{display:flex;gap:13px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:15px 28px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:15.5px;
+ text-decoration:none;color:#fff;background:linear-gradient(120deg,var(--coral),var(--coral2));box-shadow:0 16px 32px rgba(255,83,71,.38),inset 0 2px 5px #fff7;transition:.25s}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 22px 40px rgba(255,83,71,.45)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:0 10px 24px rgba(160,60,40,.1)}
+.hero-art{position:relative;perspective:1000px}
+.hero-main{border-radius:26px 26px 26px 8px;overflow:hidden;box-shadow:var(--shadow);transform:rotateY(-6deg) rotateX(2deg);transition:transform .4s ease;background:#fff}
+.hero-main img{width:100%;height:clamp(380px,52vw,560px);object-fit:cover}
+.hero-card{position:absolute;left:-26px;bottom:34px;width:44%;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:var(--shadow);animation:cardFloat 7s ease-in-out infinite;background:#fff}
+.hero-card img{height:150px;width:100%;object-fit:cover}
+@keyframes cardFloat{50%{transform:translateY(-13px) rotate(-2.5deg)}}
+.float-tag{position:absolute;right:-8px;top:26px;background:#fff;border-radius:16px;padding:12px 17px;box-shadow:var(--shadow);animation:tagFloat 5.5s ease-in-out infinite}
+.float-tag b{font-family:Georgia,serif;font-size:24px;color:var(--coral);display:block;line-height:1}
+.float-tag span{font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.06em}
+@keyframes tagFloat{50%{transform:translateY(11px) rotate(2deg)}}
+figcaption.cap{padding:9px 14px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a06a5c;background:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+.stat{padding:19px 20px;border-radius:20px;background:#ffffffd9;border:1px solid #fff;box-shadow:0 16px 34px rgba(160,60,40,.12);backdrop-filter:blur(6px)}
+.stat b{font-family:Georgia,serif;font-size:31px;color:var(--coral)}
+.stat span{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+/* ===== секції ===== */
+h2{font-size:clamp(30px,4.4vw,46px);margin:58px 0 8px;line-height:1.1}
+h2 i{color:var(--coral);font-style:normal}
+.lead{color:#6b564d;margin-bottom:24px;line-height:1.65;max-width:46em}
+.kicker{color:#c93a2e;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:12px;margin-top:58px}
+.kicker+h2{margin-top:8px}
+.demo-note{display:inline-block;background:var(--rose);color:#a83a2c;border:1px dashed #ff9d8a;border-radius:12px;padding:8px 14px;font-size:13px;font-weight:700;margin-bottom:20px}
+/* каталог */
+.cat-head{display:flex;align-items:baseline;gap:14px;margin:34px 0 16px;flex-wrap:wrap}
+.cat-head h3{font-family:Georgia,serif;font-size:26px}
+.cat-head span{color:var(--mut);font-size:13.5px;font-weight:700}
+.cat-head:after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,var(--coral),transparent);min-width:60px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1100px}
+.card{background:var(--paper);border-radius:var(--r);overflow:hidden;border:1px solid #f7e6dc;box-shadow:0 18px 38px rgba(160,60,40,.13);
+ transition:transform .35s ease,box-shadow .35s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-7px);box-shadow:0 30px 54px rgba(160,60,40,.22)}
+.card .ph{position:relative;overflow:hidden}
+.card .ph img{width:100%;height:270px;object-fit:cover;transition:transform .6s ease}
+.card:hover .ph img{transform:scale(1.07) rotate(.6deg)}
+.tag{position:absolute;top:13px;left:13px;background:linear-gradient(120deg,var(--coral),var(--coral2));color:#fff;font-size:11.5px;
+ font-weight:800;letter-spacing:.08em;padding:6px 12px;border-radius:999px;box-shadow:0 10px 20px rgba(255,83,71,.4);z-index:2}
+.ph .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(36,20,16,.72));color:#ffe9df;padding-top:26px}
+.card .body{padding:17px 19px 19px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card .brandline{font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.card h4{font-size:17.5px;line-height:1.3}
+.sizes{display:flex;gap:6px;flex-wrap:wrap}
+.sizes button{font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:5px 11px;border-radius:9px;border:1.5px solid var(--line);background:#fffaf7;color:#57463f;transition:.2s}
+.sizes button:hover{border-color:var(--coral)}
+.sizes button.sel{background:var(--dark);color:#fff;border-color:var(--dark)}
+.card .row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px}
+.price{font-family:Georgia,serif;font-size:22px;font-weight:700}
+.price s{color:#b89a8e;font-size:15px;margin-right:7px}
+.add{font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;padding:11px 17px;border-radius:999px;border:0;color:#fff;
+ background:linear-gradient(120deg,var(--coral),var(--coral2));box-shadow:0 10px 22px rgba(255,83,71,.35);transition:.25s;white-space:nowrap}
+.add:hover{transform:translateY(-2px)}
+.add.done{background:var(--dark)}
+.hidden-cat{display:none}
+/* lookbook */
+.look{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;perspective:1100px}
+.look figure{border-radius:20px;overflow:hidden;position:relative;box-shadow:var(--shadow);background:#fff;transition:transform .4s}
+.look figure:nth-child(2),.look figure:nth-child(4){transform:translateY(22px)}
+.look figure:hover{transform:translateY(-6px) rotate(-1deg)}
+.look img{width:100%;height:340px;object-fit:cover}
+.look figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;color:#fff;
+ background:linear-gradient(transparent,rgba(36,20,16,.82));font-weight:800}
+.look figcaption small{display:block;font-weight:600;color:#ffd9c9;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.look-wrap{padding-bottom:26px}
+/* showroom смуга */
+.rooms{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
+.rooms figure{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.rooms img{width:100%;height:250px;object-fit:cover;transition:transform .6s}
+.rooms figure:hover img{transform:scale(1.06)}
+/* бренди */
+.brands{margin-top:58px;background:var(--dark);border-radius:28px;padding:34px clamp(18px,4vw,42px);color:#ffe9df;box-shadow:0 34px 64px rgba(36,29,27,.35);overflow:hidden;position:relative}
+.brands:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 90% at 90% 0,rgba(255,83,71,.4),transparent 65%),radial-gradient(40% 80% at 0 110%,rgba(201,154,91,.3),transparent 60%)}
+.brands>*{position:relative}
+.brands h2{margin:0 0 6px;color:#fff}.brands .lead{color:#e8c9bc}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mtrack{display:flex;gap:14px;width:max-content;animation:marquee 30s linear infinite;padding:6px 0}
+.marquee:hover .mtrack{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.chip{font-family:Georgia,serif;font-size:19px;letter-spacing:.1em;padding:13px 24px;border:1px solid #ffffff33;border-radius:999px;background:#ffffff10;white-space:nowrap}
+.chip i{color:var(--coral2);font-style:normal}
+/* відгуки */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review{background:#ffffffde;border:1px solid #f7e6dc;border-radius:22px;padding:23px;box-shadow:0 18px 38px rgba(160,60,40,.12);line-height:1.65}
+.review .stars{color:var(--coral);letter-spacing:3px;margin-bottom:10px}
+.review p{color:#57463f}.review b{display:block;margin-top:14px}
+.review span{color:var(--mut);font-size:13px}
+/* бронювання примірки */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,40px);align-items:start;margin-top:58px;padding:clamp(24px,4vw,42px);
+ border-radius:30px;color:#fff;box-shadow:0 36px 70px rgba(200,60,45,.35);
+ background:linear-gradient(135deg,#ff5347,#ff7a52 55%,#c99a5b);position:relative;overflow:hidden}
+.book:before{content:"";position:absolute;width:420px;height:420px;right:-150px;top:-190px;border-radius:50%;
+ background:radial-gradient(circle,#ffffff44,transparent 65%);animation:glowMove 8s ease-in-out infinite alternate}
+@keyframes glowMove{to{transform:translate(-50px,44px) scale(1.15)}}
+.book>*{position:relative}.book h2{margin:0 0 10px;color:#fff}.book p{color:#fff0e8;line-height:1.65}
+.book ul{list-style:none;margin-top:18px;display:grid;gap:11px;font-weight:700}
+.book li:before{content:"✓ ";color:#ffe9c9}
+form{display:grid;gap:12px;background:#ffffff18;border:1px solid #ffffff44;border-radius:22px;padding:22px;backdrop-filter:blur(8px)}
+input,select,textarea{font:inherit;width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid #ffffff55;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid #ffffff88;border-color:#fff}
+form .btn{background:var(--dark);box-shadow:0 16px 30px rgba(0,0,0,.3)}
+#fit-list{font-size:13.5px;font-weight:700;color:#fff7f2;min-height:1.2em}
+#form-ok{display:none;background:#fff;color:#a83a2c;font-weight:800;border-radius:14px;padding:14px 16px}
+/* контакти */
+.contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.contact{background:#fff;border:1px solid #f7e6dc;border-radius:22px;padding:23px;box-shadow:0 18px 38px rgba(160,60,40,.12)}
+.contact .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:21px;margin-bottom:13px;
+ background:linear-gradient(135deg,var(--coral),var(--coral2));box-shadow:0 12px 24px rgba(255,83,71,.35)}
+.contact b{display:block;font-size:17px;margin-bottom:5px}.contact p{color:var(--mut);line-height:1.6}
+footer{max-width:1180px;margin:auto;padding:30px clamp(16px,4.5vw,44px) 42px;border-top:1.5px solid var(--line);
+ display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);z-index:20;background:var(--dark);color:#ffe9df;font-weight:700;
+ padding:14px 24px;border-radius:999px;box-shadow:0 24px 48px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+/* різноманітні появи */
+.reveal{opacity:0;transition:opacity .8s ease,transform .95s cubic-bezier(.2,.75,.25,1);transition-delay:var(--d,0s)}
+.r-left{transform:translateX(-64px) rotateY(30deg);transform-origin:left center}
+.r-right{transform:translateX(64px) rotateY(-30deg);transform-origin:right center}
+.r-up{transform:translateY(58px)}
+.r-zoom{transform:scale(.8) rotate(-2deg)}
+.r-flip{transform:rotateX(72deg) translateY(26px);transform-origin:center 130%}
+.reveal.on{opacity:1;transform:none}
+@media(max-width:900px){nav{display:none}.grid,.reviews{grid-template-columns:1fr 1fr}.look{grid-template-columns:1fr 1fr}
+ .rooms,.contacts{grid-template-columns:1fr}.hero,.book{grid-template-columns:1fr}.hero-card{left:8px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:12px}.card .ph img{height:190px}.card .body{padding:13px}
+ .card h4{font-size:15px}.price{font-size:18px}.add{padding:9px 12px;font-size:12.5px}.card .row{flex-wrap:wrap}
+ .stats{grid-template-columns:1fr 1fr}.reviews{grid-template-columns:1fr}.look img{height:250px}
+ .look figure:nth-child(2),.look figure:nth-child(4){transform:none}.float-tag{right:6px}.head-cta .price-tag{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<div class="scene" aria-hidden="true"><i class="floor"></i><i class="ribbon r1"></i><i class="ribbon r2"></i><i class="ribbon r3"></i>
+<i class="shard s1"></i><i class="shard s2"></i><i class="shard s3"></i><i class="shard s4"></i><i class="shard s5"></i>
+<i class="rail a"></i><i class="rail b"></i><i class="rail c"></i></div>
+
+<header>
+ <a class="brand" href="#">
+  <svg class="mono" viewBox="0 0 64 64" role="img" aria-label="Монограма ONE:ONE">
+   <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5347"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient></defs>
+   <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#mg)"/>
+   <path d="M20 16v32M44 16v32" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+   <circle cx="32" cy="25" r="3.6" fill="#fff"/><circle cx="32" cy="39" r="3.6" fill="#ffe3da"/>
+  </svg>
+  <span><b>ONE<i>:</i>ONE</b><small>showroom · Львів</small></span>
+ </a>
+ <nav><a href="#catalog">Каталог</a><a href="#lookbook">Lookbook</a><a href="#brands">Бренди</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a></nav>
+ <div class="head-cta"><span class="price-tag">Демо-сайт · <b>$347</b></span><a class="btn" style="padding:12px 22px" href="#fitting">Примірка</a></div>
+</header>
+
+<!-- категорії зверху, навмисно НЕ липкі -->
+<div class="cats" id="cats" role="tablist" aria-label="Категорії каталогу">
+ <button class="on" data-cat="all">Все</button><button data-cat="women">Жіноче</button><button data-cat="men">Чоловіче</button>
+ <button data-cat="evening">Вечірнє</button><button data-cat="shoes">Взуття</button><button data-cat="acc">Аксесуари</button>
+</div>
+
+<main class="wrap">
+ <section class="hero">
+  <div>
+   <span class="badge"><span class="pulse"></span> Львів · 50+ брендів в одному showroom</span>
+   <h1>Одяг, який сідає <span class="shine">один в один</span> — як влитий</h1>
+   <p class="sub">ONE:ONE — преміум showroom у центрі Львова: жіночі й чоловічі колекції, вечірні образи, взуття та аксесуари понад п'ятдесяти брендів. Оберіть речі в каталозі — і ми підготуємо їх до вашої примірки.</p>
+   <div class="cta"><a class="btn" href="#catalog">Дивитись каталог ↓</a><a class="btn ghost" href="#fitting">Забронювати примірку</a></div>
+   <div class="stats">
+    <div class="stat"><b><span data-count="50">0</span>+</b><span>брендів у showroom</span></div>
+    <div class="stat"><b><span data-count="1200">0</span>+</b><span>речей у наявності*</span></div>
+    <div class="stat"><b>4,9 ★</b><span>рейтинг гостей*</span></div>
+    <div class="stat"><b><span data-count="7">0</span> днів</b><span>на тиждень відкриті*</span></div>
+   </div>
+  </div>
+  <div class="hero-art" id="heroArt">
+   <figure class="hero-main"><img src="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Жіночий бежевий образ — фото-приклад">
+    <figcaption class="cap">Фото-приклад · Pexels #1926769</figcaption></figure>
+   <figure class="hero-card"><img src="https://images.pexels.com/photos/1488463/pexels-photo-1488463.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Зал магазину одягу — фото-приклад">
+    <figcaption class="cap">Showroom · приклад · Pexels</figcaption></figure>
+   <div class="float-tag"><b>50+</b><span>брендів · Львів</span></div>
+  </div>
+ </section>
+
+ <section id="catalog">
+  <p class="kicker">Каталог</p>
+  <h2>Повний каталог <i>по категоріях</i></h2>
+  <p class="lead">Ціни й розміри під кожною річчю. Натисніть розмір, додайте річ «До примірки» — список сам підставиться у форму бронювання нижче.</p>
+  <span class="demo-note">Демо: ціни, розміри й наявність — приклади для показу. Фото — прикладки Pexels, не фото цього магазину.</span>
+  <div id="catalog-body"></div>
+  <noscript><p class="lead">Каталог потребує увімкненого JavaScript.</p></noscript>
+ </section>
+
+ <section id="lookbook" class="look-wrap">
+  <p class="kicker">Lookbook</p>
+  <h2>Образи <i>сезону</i></h2>
+  <p class="lead">Готові поєднання від стилістів showroom: від денного street-look до вечірнього виходу. Сподобався образ — скажіть нам, зберемо його до примірки.</p>
+  <div class="look" id="look-grid"></div>
+ </section>
+
+ <section>
+  <p class="kicker">Атмосфера</p>
+  <h2>Всередині <i>ONE:ONE</i></h2>
+  <p class="lead">Світлий простір, рейли по брендах і спокійна примірка без поспіху — з кавою та допомогою стиліста.</p>
+  <div class="rooms">
+   <figure class="reveal r-left"><img src="https://images.pexels.com/photos/3965545/pexels-photo-3965545.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Рейли з одягом — фото-приклад"><figcaption class="cap">Рейли по брендах · фото-приклад · Pexels #3965545</figcaption></figure>
+   <figure class="reveal r-up" style="--d:.12s"><img src="https://images.pexels.com/photos/5705055/pexels-photo-5705055.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Зона відпочинку бутику — фото-приклад"><figcaption class="cap">Зона примірки · приклад · Pexels #5705055</figcaption></figure>
+   <figure class="reveal r-right" style="--d:.24s"><img src="https://images.pexels.com/photos/7679720/pexels-photo-7679720.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Гостя обирає одяг — фото-приклад"><figcaption class="cap">Вибір із стилістом · приклад · Pexels #7679720</figcaption></figure>
+  </div>
+ </section>
+
+ <section class="brands reveal r-zoom" id="brands">
+  <h2>50+ брендів <i style="color:var(--coral2)">під одним дахом</i></h2>
+  <p class="lead">Європейські та українські марки — від базових колекцій до лімітованих дропів. Демо-назви нижче замінимо на реальний список брендів магазину.</p>
+  <div class="marquee"><div class="mtrack" id="mtrack"></div></div>
+ </section>
+
+ <section id="reviews">
+  <p class="kicker">Відгуки</p>
+  <h2>Гості <i>про нас</i></h2>
+  <p class="lead">Демо-відгуки для показу формату — перед публікацією підставимо справжні з Google та Instagram.</p>
+  <div class="reviews">
+   <article class="review reveal r-left"><div class="stars">★★★★★</div><p>«Забронювала три сукні до примірки з сайту — приїхала, а вони вже чекають у кабінці з моїми розмірами. Дуже зручно.»</p><b>Марта К.</b><span>Львів · вечірня колекція</span></article>
+   <article class="review reveal r-up" style="--d:.12s"><div class="stars">★★★★★</div><p>«Зібрав костюм і взуття за один візит. Стиліст підказав посадку, якої сам би не знайшов. Ціни чесні, як на сайті.»</p><b>Андрій В.</b><span>Львів · чоловіча колекція</span></article>
+   <article class="review reveal r-right" style="--d:.24s"><div class="stars">★★★★★</div><p>«50 брендів в одному місці — це економія цілого дня по магазинах. Тепер дивлюсь новинки спершу тут.»</p><b>Софія Л.</b><span>Львів · постійна гостя</span></article>
+  </div>
+ </section>
+
+ <section class="book reveal r-flip" id="fitting">
+  <div>
+   <h2>Бронювання примірки</h2>
+   <p>Це магазин, а не запис до майстра: просто залиште заявку — ми відкладемо обрані речі у ваших розмірах і зателефонуємо підтвердити зручний час.</p>
+   <ul><li>Речі чекатимуть у кабінці до вашого візиту</li><li>Допомога стиліста — безкоштовно</li><li>Без передоплати за бронювання</li></ul>
+  </div>
+  <form id="fit-form">
+   <input required name="name" placeholder="Ваше ім'я" autocomplete="name">
+   <input required name="phone" type="tel" placeholder="Телефон +380…" autocomplete="tel">
+   <select name="when"><option>Коли зручно: сьогодні</option><option>Коли зручно: завтра</option><option>Коли зручно: у вихідні</option><option>Зателефонуйте — узгодимо</option></select>
+   <div id="fit-list">До примірки ще нічого не додано — оберіть речі в каталозі 👆</div>
+   <textarea name="comment" rows="2" placeholder="Коментар: розміри, побажання, образ із lookbook…"></textarea>
+   <button class="btn" type="submit">Забронювати примірку</button>
+   <div id="form-ok">✅ Демо-заявку прийнято! У реальному сайті вона прийде магазину в Telegram / на пошту.</div>
+  </form>
+ </section>
+
+ <section id="contacts">
+  <p class="kicker">Контакти</p>
+  <h2>Завітайте <i>у Львові</i></h2>
+  <p class="lead">Демо-контакти: реальну адресу, телефон та Instagram підставимо перед публікацією.</p>
+  <div class="contacts">
+   <div class="contact reveal r-left"><div class="ic">📍</div><b>Адреса showroom</b><p>Львів, центр міста<br>(точну адресу уточнити)<br>Щодня 10:00–20:00*</p></div>
+   <div class="contact reveal r-up" style="--d:.12s"><div class="ic">📞</div><b>Телефон і месенджери</b><p>+380 (__) ___-__-__<br>Telegram · Viber · WhatsApp<br>Instagram: @one.one.lviv*</p></div>
+   <div class="contact reveal r-right" style="--d:.24s"><div class="ic">✨</div><b>Цей демо-сайт</b><p>Концепт для ONE:ONE — <b style="display:inline">$347</b><br>Каталог, lookbook і бронювання примірки в одному файлі, без бібліотек.</p></div>
+  </div>
+ </section>
+</main>
+<footer><span><b>ONE:ONE</b> · showroom одягу · Львів · 50+ брендів</span>
+<span>Демо-концепт $347 · фото-прикладки Pexels · ціни й контакти — приклади</span></footer>
+<div id="toast" role="status"></div>
+
+<script>
+const px=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`;
+const CATS={women:'Жіноче',men:'Чоловіче',evening:'Вечірнє',shoes:'Взуття',acc:'Аксесуари'};
+/* демо-каталог: назва, бренд(приклад), ціна ₴, стара ціна, розміри, фото Pexels, бейдж */
+const ITEMS=[
+ ['women','Костюм брючний бежевий','Atelier Nord',4890,6200,['XS','S','M','L','XL'],1926769,'Хіт'],
+ ['women','Пальто рожеве вовняне','Milano Line',6450,0,['S','M','L'],2043590,'Новинка'],
+ ['women','Куртка джинсова oversize','Denim Co',3290,3990,['XS','S','M','L','XL'],1536619,'-18%'],
+ ['women','Комплект худі + штани','Studio Grey',2790,0,['S','M','L','XL'],6311392,''],
+ ['women','Блуза рожева шовкова','Atelier Nord',1890,2400,['XS','S','M','L'],1036623,''],
+ ['women','Светр і спідниця в клітинку','Nordic Knit',3650,0,['S','M','L'],794064,'Образ'],
+ ['men','Сорочка класична блакитна','Milano Line',2190,0,['S','M','L','XL','XXL'],1043474,''],
+ ['men','Куртка шкіряна чорна','Leather House',8990,10900,['M','L','XL'],1124468,'Преміум'],
+ ['men','Пальто camel вовняне','Atelier Nord',7850,0,['M','L','XL','XXL'],842811,'Новинка'],
+ ['men','Сорочка в клітинку фланель','Denim Co',1990,2490,['S','M','L','XL'],769733,''],
+ ['men','Куртка джинсова з кепкою-look','Denim Co',3490,0,['M','L','XL'],1040945,''],
+ ['men','Світшот базовий сірий','Studio Grey',2290,2790,['S','M','L','XL'],6626903,''],
+ ['evening','Сукня вечірня червона максі','Gala Roma',9200,11500,['XS','S','M'],1755428,'Вечір'],
+ ['evening','Образ вечірній синій','Gala Roma',11800,0,['S','M','L'],1375736,'Преміум'],
+ ['evening','Сукня коктейльна зелена','Milano Line',5600,6800,['XS','S','M','L'],985635,''],
+ ['shoes','Кросівки міські біло-жовті','Run Lab',4290,5100,['36','38','40','42','44','45'],2529148,'Хіт'],
+ ['shoes','Туфлі червоні на підборах','Gala Roma',3890,0,['36','37','38','39','40','41'],336372,'Вечір'],
+ ['shoes','Дербі шкіряні коричневі','Leather House',4650,5400,['40','41','42','43','44','45','46'],298863,''],
+ ['shoes','Кеди бежеві замшеві','Run Lab',3190,0,['36','38','40','42','44'],1598508,''],
+ ['shoes','Черевики жовті високі','Street Boots',5400,6300,['36','38','40','41','42'],1159670,'Акцент'],
+ ['acc','Сумка шкіряна через плече','Leather House',5200,6400,['one size'],1152077,'Преміум'],
+ ['acc','Окуляри сонцезахисні круглі','Optic Club',1450,0,['one size'],701877,''],
+ ['acc','Годинник чоловічий сталевий','Time House',6800,8200,['one size'],2113994,''],
+ ['acc','Парфум нішевий, 50 мл','Maison Parfum',2950,0,['50 мл'],1961792,''],
+ ['acc','Браслет срібний мінімал','Silver Line',980,1290,['S','M'],1191531,''],
+ ['acc','Сумка міні бутикова','Milano Line',4100,0,['one size'],135620,'Новинка'],
+];
+const body=document.getElementById('catalog-body');
+const revCls=['r-left','r-up','r-right','r-zoom','r-flip'];let ri=0;
+for(const cat of Object.keys(CATS)){
+ const items=ITEMS.filter(i=>i[0]===cat);
+ const sec=document.createElement('div');sec.className='cat-block';sec.dataset.cat=cat;
+ sec.innerHTML=`<div class="cat-head"><h3>${CATS[cat]}</h3><span>${items.length} речей · демо-ціни ₴</span></div>
+ <div class="grid">${items.map(i=>`
+  <article class="card reveal ${revCls[ri++%revCls.length]}" style="--d:${(ri%3)*.1}s">
+   <div class="ph">${i[7]?`<span class="tag">${i[7]}</span>`:''}<img loading="lazy" src="${px(i[6])}" alt="${i[1]} — фото-приклад">
+   <div class="cap">Фото-приклад · Pexels #${i[6]}</div></div>
+   <div class="body"><div class="brandline">${i[2]} · демо</div><h4>${i[1]}</h4>
+   <div class="sizes" aria-label="Розміри">${i[5].map((s,k)=>`<button type="button" class="${k===Math.floor(i[5].length/2)?'sel':''}">${s}</button>`).join('')}</div>
+   <div class="row"><div class="price">${i[4]?`<s>${i[4].toLocaleString('uk-UA')} ₴</s>`:''}${i[3].toLocaleString('uk-UA')} ₴</div>
+   <button type="button" class="add" data-name="${i[1]}">До примірки</button></div></div>
+  </article>`).join('')}</div>`;
+ body.appendChild(sec);
+}
+/* lookbook */
+const LOOKS=[[1126993,'Street-look з кепкою','день · місто'],[914668,'Денім і білий топ','день · casual'],[1375736,'Синій вечірній вихід','вечір · gala'],[842811,'Camel-пальто для нього','день · premium']];
+document.getElementById('look-grid').innerHTML=LOOKS.map((l,k)=>`
+ <figure class="reveal ${revCls[k%revCls.length]}" style="--d:${k*.11}s"><img loading="lazy" src="${px(l[0])}" alt="${l[1]} — фото-приклад">
+ <figcaption>${l[1]}<small>${l[2]} · фото-приклад Pexels #${l[0]}</small></figcaption></figure>`).join('');
+/* бренди: демо-назви, біжучий рядок */
+const BRANDS=['Atelier Nord','Milano Line','Gala Roma','Denim Co','Leather House','Studio Grey','Nordic Knit','Run Lab','Optic Club','Maison Parfum','Silver Line','Street Boots'];
+const chips=BRANDS.map(b=>`<span class="chip">${b.replace(' ',' <i>·</i> ')}</span>`).join('');
+document.getElementById('mtrack').innerHTML=chips+chips;
+/* фільтр категорій (верхні кнопки, не липкі) */
+document.querySelectorAll('#cats button').forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll('#cats button').forEach(b=>b.classList.toggle('on',b===btn));
+ const c=btn.dataset.cat;
+ document.querySelectorAll('.cat-block').forEach(s=>s.classList.toggle('hidden-cat',c!=='all'&&s.dataset.cat!==c));
+ document.getElementById('catalog').scrollIntoView({behavior:'smooth'});
+});
+/* вибір розміру + список до примірки */
+const fit=[];const toast=document.getElementById('toast');let toastT;
+function showToast(t){toast.textContent=t;toast.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove('show'),2600)}
+document.addEventListener('click',e=>{
+ const sz=e.target.closest('.sizes button');
+ if(sz){sz.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b===sz));return}
+ const add=e.target.closest('.add');if(!add)return;
+ const size=add.closest('.card').querySelector('.sizes .sel')?.textContent||'';
+ const label=`${add.dataset.name} (${size})`;
+ if(!fit.includes(label)){fit.push(label);add.textContent='✓ Додано';add.classList.add('done')}
+ document.getElementById('fit-list').innerHTML='🧺 До примірки: <b>'+fit.join(' · ')+'</b>';
+ showToast('Додано до примірки: '+label);
+});
+document.getElementById('fit-form').onsubmit=e=>{e.preventDefault();
+ document.getElementById('form-ok').style.display='block';
+ showToast('✅ Демо-заявку на примірку прийнято');e.target.querySelector('button').textContent='✓ Заявку надіслано (демо)';};
+/* появи, лічильники, паралакс фону й hero */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{
+ const target=+el.dataset.count;let v=0;const step=Math.max(1,Math.round(target/45));
+ const t=setInterval(()=>{v+=step;if(v>=target){v=target;clearInterval(t)}el.textContent=v.toLocaleString('uk-UA')},32);});
+addEventListener('scroll',()=>document.documentElement.style.setProperty('--sy',scrollY),{passive:true});
+addEventListener('pointermove',e=>{
+ document.documentElement.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));
+ document.documentElement.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3));},{passive:true});
+const art=document.getElementById('heroArt');
+art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ art.querySelector('.hero-main').style.transform=`rotateY(${-6+x*10}deg) rotateX(${2-y*8}deg)`;});
+art.addEventListener('pointerleave',()=>art.querySelector('.hero-main').style.transform='');
+</script></body></html>
