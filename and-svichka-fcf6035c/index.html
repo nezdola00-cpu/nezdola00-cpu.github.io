@@ -1,0 +1,188 @@
+<!doctype html>
+<!-- ДЕМО-САЙТ And.Svichka (@and.svichka), зроблено 2026-12-21. Демо-концепт, не опублікований сайт.
+ЧЕСНІСТЬ ДЕМО: ціни/назви позицій — демонстраційні приклади; факти про бізнес узято з його Instagram-біо 21.12.2026.
+ФОТО — тематичні приклади Pexels (ID у підписі під кожним фото), НЕ власні фото бізнесу; замінити на фото клієнта. -->
+<html lang="uk"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>And.Svichka — соєві свічки з таємними написами · доставка по Україні</title><meta name="description" content="And.Svichka: свічки ручної роботи із соєво-кокосового воску, таємні написи всередині, конструктор власного послання. Демо-концепт сайту."><style>:root{--bg:#fffaf8;--bg2:#ffeef2;--card:#ffffff;--ink:#43262e;--mut:#96707c;--acc:#d45d7e;--acc2:#c99a5b;--soft:#ffe3ea;--line:#f3d7de;--dark:#43262e;--glow1:#ffd9e2cc;--glow2:#ffe9c9cc;--rib:#ffb7c988;--rib2:#e8b87766;--grid:rgba(212,93,126,.16);--shade:rgba(190,90,115,.18)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.55}
+a{color:inherit}img{display:block;max-width:100%}h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
+.scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;perspective:1100px;background:radial-gradient(55% 42% at 8% 0%,var(--glow1) 0,transparent 62%),radial-gradient(48% 38% at 96% 12%,var(--glow2) 0,transparent 60%),radial-gradient(62% 48% at 50% 114%,var(--glow1) 0,transparent 66%),linear-gradient(165deg,var(--bg),var(--bg2) 58%,var(--bg))}
+.scene .floor{position:absolute;left:-30%;right:-30%;bottom:-26%;height:58%;background:linear-gradient(var(--grid) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--grid) 1.5px,transparent 1.5px);background-size:74px 74px;transform:rotateX(66deg);transform-origin:bottom;opacity:.55;-webkit-mask-image:linear-gradient(transparent,#000 42%);mask-image:linear-gradient(transparent,#000 42%);animation:floorMove 9s linear infinite}
+@keyframes floorMove{to{background-position:0 74px,0 0}}
+.scene .ribbon{position:absolute;width:135vw;height:120px;left:-18vw;transform:rotate(-13deg);filter:blur(2px);opacity:.5;background:linear-gradient(90deg,transparent,var(--rib) 24%,var(--rib2) 50%,var(--rib) 74%,transparent);animation:drift 17s ease-in-out infinite alternate}
+.scene .r1{top:5%}.scene .r2{top:47%;height:68px;opacity:.34;animation-duration:22s;animation-delay:-7s}.scene .r3{top:84%;height:150px;opacity:.38;animation-duration:19s;animation-delay:-3s}
+@keyframes drift{to{transform:rotate(-10deg) translate3d(4vw,-26px,0)}}
+.scene .shard{position:absolute;background:linear-gradient(150deg,#ffffffcc,var(--rib) 48%,transparent);box-shadow:inset 0 2px 8px #fff,inset -12px -14px 26px var(--shade),0 30px 50px var(--shade);clip-path:polygon(18% 0,100% 12%,82% 100%,0 84%);animation:floaty 13s ease-in-out infinite alternate}
+.scene .s1{width:210px;height:290px;left:-72px;top:14%;opacity:.5}.scene .s2{width:132px;height:192px;right:3%;top:9%;opacity:.66;animation-delay:-4s}
+.scene .s3{width:94px;height:94px;right:15%;bottom:15%;opacity:.55;animation-delay:-8s;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.scene .s4{width:260px;height:170px;left:36%;bottom:-92px;opacity:.32;animation-delay:-6s}.scene .s5{width:64px;height:112px;left:11%;bottom:24%;opacity:.6;animation-delay:-2s}
+@keyframes floaty{to{margin-top:-30px;rotate:5deg}}
+.wrap{max-width:1180px;margin:auto;padding:0 clamp(16px,4.5vw,44px) 64px}
+header{position:static;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px clamp(16px,4.5vw,44px);max-width:1180px;margin:auto}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none}.mono{width:56px;height:56px;flex:none;filter:drop-shadow(0 12px 22px var(--shade));animation:monoFloat 6s ease-in-out infinite}
+@keyframes monoFloat{50%{transform:translateY(-5px) rotate(-3deg)}}
+.brand b{font-family:Georgia,serif;font-size:25px;letter-spacing:.04em;display:block;line-height:1.05}.brand b i{color:var(--acc);font-style:normal}
+.brand small{color:var(--mut);letter-spacing:.22em;text-transform:uppercase;font-size:10.5px}
+nav{display:flex;gap:20px;font-size:14.5px;font-weight:600;flex-wrap:wrap}nav a{text-decoration:none;position:relative;padding:4px 0}
+nav a:after{content:"";position:absolute;left:0;bottom:0;height:2.5px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px;transition:width .3s}
+nav a:hover{color:var(--acc)}nav a:hover:after{width:100%}
+.cats{position:static;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:6px clamp(16px,4.5vw,44px) 2px;max-width:1180px;margin:auto}
+.cats button{font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;padding:11px 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 8px 20px var(--shade);transition:.25s}
+.cats button:hover{transform:translateY(-2px);border-color:var(--acc);color:var(--acc)}
+.cats button.on{background:linear-gradient(120deg,var(--acc),var(--acc2));color:#fff;border-color:transparent;box-shadow:0 14px 28px var(--shade)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,4vw,48px);align-items:center;padding:clamp(30px,5.5vw,62px) 0 28px}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 16px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;color:var(--acc);font-size:12.5px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;box-shadow:0 8px 20px var(--shade)}
+.badge .pulse{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.7);opacity:.45}}
+h1{font-size:clamp(39px,6vw,72px);line-height:1.03;margin:18px 0 16px}
+h1 .shine{background:linear-gradient(100deg,var(--ink) 18%,var(--acc) 45%,var(--acc2) 62%,var(--ink) 86%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6.5s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+.sub{color:var(--mut);font-size:clamp(16px,2vw,19px);line-height:1.65;max-width:34em}
+.cta{display:flex;gap:13px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:15px 28px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:15.5px;text-decoration:none;color:#fff;background:linear-gradient(120deg,var(--acc),var(--acc2));box-shadow:0 16px 32px var(--shade),inset 0 2px 5px #fff7;transition:.25s}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:0 10px 24px var(--shade)}
+.hero-art{position:relative;perspective:1000px}
+.hero-main{border-radius:26px 26px 26px 8px;overflow:hidden;box-shadow:0 28px 56px var(--shade);transform:rotateY(-6deg) rotateX(2deg);transition:transform .4s ease;background:var(--card)}
+.hero-main:hover{transform:rotateY(-2deg) rotateX(0)}
+.hero-main img{width:100%;height:clamp(380px,52vw,560px);object-fit:cover}
+.hero-card{position:absolute;left:-24px;bottom:36px;width:44%;border-radius:18px;overflow:hidden;border:5px solid var(--card);box-shadow:0 24px 48px var(--shade);animation:cardFloat 7s ease-in-out infinite;background:var(--card)}
+.hero-card img{height:150px;width:100%;object-fit:cover}@keyframes cardFloat{50%{transform:translateY(-13px) rotate(-2.5deg)}}
+.float-tag{position:absolute;right:-8px;top:26px;background:var(--card);border-radius:16px;padding:12px 17px;box-shadow:0 20px 40px var(--shade);animation:tagFloat 5.5s ease-in-out infinite}
+.float-tag b{font-family:Georgia,serif;font-size:24px;color:var(--acc);display:block;line-height:1}.float-tag span{font-size:12px;color:var(--mut);font-weight:700}
+@keyframes tagFloat{50%{transform:translateY(11px) rotate(2deg)}}
+figcaption.cap{padding:9px 14px;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);background:var(--card)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+.stat{padding:19px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 16px 34px var(--shade)}
+.stat b{font-family:Georgia,serif;font-size:30px;color:var(--acc)}.stat span{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.kicker{color:var(--acc);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:12px;margin-top:58px}
+h2{font-size:clamp(30px,4.4vw,46px);margin:8px 0 8px;line-height:1.1}h2 i{color:var(--acc);font-style:normal}
+.lead{color:var(--mut);margin-bottom:24px;line-height:1.65;max-width:47em}
+.demo-note{display:inline-block;background:var(--soft);color:var(--acc);border:1px dashed var(--acc);border-radius:12px;padding:8px 14px;font-size:13px;font-weight:700;margin-bottom:20px}
+.cat-head{display:flex;align-items:baseline;gap:14px;margin:34px 0 16px;flex-wrap:wrap}
+.cat-head h3{font-size:26px}.cat-head span{color:var(--mut);font-size:13.5px;font-weight:700}
+.cat-head:after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,var(--acc),transparent);min-width:60px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1100px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 38px var(--shade);transition:transform .35s ease,box-shadow .35s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-7px);box-shadow:0 30px 54px var(--shade)}
+.card .ph{position:relative;overflow:hidden}.card .ph img{width:100%;height:262px;object-fit:cover;transition:transform .6s ease}
+.card:hover .ph img{transform:scale(1.07) rotate(.6deg)}
+.tag{position:absolute;top:13px;left:13px;background:linear-gradient(120deg,var(--acc),var(--acc2));color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.07em;padding:6px 12px;border-radius:999px;z-index:2}
+.ph .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(20,14,12,.72));color:#fff;padding-top:28px}
+.card .body{padding:17px 19px 19px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card .brandline{font-size:11.5px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--acc2)}
+.card h4{font-size:17.5px;line-height:1.3}.card p{color:var(--mut);font-size:14.5px}
+.card .row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px;flex-wrap:wrap}
+.price{font-family:Georgia,serif;font-size:21px;font-weight:700}
+.add{font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;padding:11px 17px;border-radius:999px;border:0;color:#fff;background:linear-gradient(120deg,var(--acc),var(--acc2));box-shadow:0 10px 22px var(--shade);transition:.25s;white-space:nowrap}
+.add:hover{transform:translateY(-2px)}.add.done{background:var(--dark)}
+.hidden-cat{display:none}
+.panel{margin-top:58px;border-radius:30px;padding:clamp(24px,4vw,42px);color:#fff;box-shadow:0 36px 70px var(--shade);background:linear-gradient(135deg,var(--acc),var(--acc2));position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;width:430px;height:430px;right:-150px;top:-200px;border-radius:50%;background:radial-gradient(circle,#ffffff44,transparent 65%);animation:glow 8s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translate(-50px,44px) scale(1.15)}}
+.panel>*{position:relative}.panel h2{color:#fff;margin-top:0}.panel p{color:#ffffffdd;line-height:1.65}
+.panel .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,40px);align-items:start}
+.panel ul{list-style:none;margin-top:18px;display:grid;gap:11px;font-weight:700}.panel li:before{content:"✓ ";color:#ffe9c9}
+form{display:grid;gap:12px;background:#ffffff1c;border:1px solid #ffffff44;border-radius:22px;padding:22px;backdrop-filter:blur(8px)}
+input,select,textarea{font:inherit;width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid #ffffff55;background:#fff;color:#241d1b}
+input:focus,select:focus,textarea:focus{outline:3px solid #ffffff88}
+form .btn{background:var(--dark)}
+.form-ok{display:none;background:#fff;color:var(--acc);font-weight:800;border-radius:14px;padding:14px 16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:0 18px 38px var(--shade);line-height:1.65}
+.step .n{font-family:Georgia,serif;font-size:34px;color:var(--acc)}.step b{display:block;font-size:17px;margin:6px 0}.step p{color:var(--mut)}
+.contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:0 18px 38px var(--shade)}
+.contact .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:21px;margin-bottom:13px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 12px 24px var(--shade)}
+.contact b{display:block;font-size:17px;margin-bottom:5px}.contact p{color:var(--mut);line-height:1.6}
+footer{max-width:1180px;margin:auto;padding:30px clamp(16px,4.5vw,44px) 42px;border-top:1.5px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);z-index:20;background:var(--dark);color:#fff;font-weight:700;padding:14px 24px;border-radius:999px;box-shadow:0 24px 48px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transition:opacity .8s ease,transform .95s cubic-bezier(.2,.75,.25,1);transition-delay:var(--d,0s)}
+.r-left{transform:translateX(-56px) rotateY(26deg);transform-origin:left center}.r-right{transform:translateX(56px) rotateY(-26deg);transform-origin:right center}
+.r-up{transform:translateY(52px)}.r-zoom{transform:scale(.84) rotate(-2deg)}.reveal.on{opacity:1;transform:none}
+.cal{background:#ffffff14;border:1px solid #ffffff3d;border-radius:22px;padding:20px;backdrop-filter:blur(8px)}
+.cal h3{color:#fff;margin-bottom:12px}.cal .days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.cal .dow{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffffffbb;text-align:center;padding:4px 0}
+.cal button.day{font:inherit;font-weight:700;cursor:pointer;border-radius:12px;border:1px solid #ffffff33;background:#ffffff14;color:#fff;padding:10px 2px;transition:.2s}
+.cal button.day:hover{background:#ffffff30}.cal button.day.sel{background:#fff;color:var(--acc)}
+.cal .hours{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cal button.hour{font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;border-radius:999px;border:1px solid #ffffff44;background:#ffffff14;color:#fff;padding:9px 14px}
+.cal button.hour.free:hover{background:#ffffff33}.cal button.hour.busy{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+.cal button.hour.sel{background:#fff;color:var(--acc)}
+.cal .hint{font-size:13.5px;color:#ffffffcc;margin-top:12px}
+.preview-candle{background:linear-gradient(160deg,#fffdf8,#ffeef2);border-radius:22px;padding:26px;color:#4a2c33;text-align:center;box-shadow:inset 0 0 0 1px #f3d7de}
+.preview-candle .flame{font-size:40px;animation:flick 1.6s ease-in-out infinite}@keyframes flick{50%{transform:scale(1.12) rotate(-3deg)}}
+.preview-candle .msg{font-family:Georgia,serif;font-size:24px;font-style:italic;min-height:2.2em;display:grid;place-items:center;margin:10px 0}
+.preview-candle small{color:#a06a78;letter-spacing:.14em;text-transform:uppercase;font-weight:800;font-size:11px}
+@media(max-width:900px){nav{display:none}.grid,.steps{grid-template-columns:1fr 1fr}.contacts{grid-template-columns:1fr}.hero,.panel .cols{grid-template-columns:1fr}.hero-card{left:8px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:12px}.card .ph img{height:186px}.card .body{padding:13px}.card h4{font-size:15px}.price{font-size:17px}.add{padding:9px 12px;font-size:12.5px}.stats{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.float-tag{right:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<div class="scene" aria-hidden="true"><i class="floor"></i><i class="ribbon r1"></i><i class="ribbon r2"></i><i class="ribbon r3"></i><i class="shard s1"></i><i class="shard s2"></i><i class="shard s3"></i><i class="shard s4"></i><i class="shard s5"></i></div>
+<header><a class="brand" href="#"><svg class="mono" viewBox="0 0 64 64" role="img" aria-label="Логотип And.Svichka"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d45d7e"/><stop offset="1" stop-color="#c99a5b"/></linearGradient></defs><rect x="18" y="26" width="28" height="30" rx="6" fill="url(#mg)"/><path d="M32 8c5 6 5 11 0 15-5-4-5-9 0-15z" fill="#f4b942"/><rect x="30.6" y="21" width="2.8" height="7" rx="1.4" fill="#43262e"/><path d="M24 42c3-3 13-3 16 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span><b>And<i>.</i>Svichka</b><small>свічки з посланнями</small></span></a>
+<nav><a href="#catalog">Каталог</a><a href="#special">Конструктор напису</a><a href="#how">Як замовити</a><a href="#contacts">Контакти</a></nav>
+<a class="btn" href="#special">Створити свічку</a></header>
+<div class="cats" aria-label="Категорії"><button class="on" data-cat="all" type="button">Усе</button><button data-cat="love" type="button">Для коханих</button><button data-cat="thanks" type="button">Подяка й підтримка</button><button data-cat="sets" type="button">Набори й подарунки</button></div>
+<main class="wrap">
+<section class="hero"><div class="reveal r-left"><span class="badge"><span class="pulse"></span>ручна робота · соєво-кокосовий віск</span>
+<h1>Свічка, що <span class="shine">говорить</span> за вас</h1><p class="sub">Таємний напис ховається всередині й відкривається, коли віск тане. Оберіть готове послання або напишіть власне — ми зробимо свічку вручну й надішлемо по Україні.</p>
+<div class="cta"><a class="btn" href="#catalog">Дивитись свічки</a><a class="btn ghost" href="#special">Конструктор напису</a></div></div>
+<div class="hero-art reveal r-right"><figure class="hero-main"><img src="https://images.pexels.com/photos/4041392/pexels-photo-4041392.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="And.Svichka — фото-приклад"><figcaption class="cap">фото-приклад · Pexels 4041392</figcaption></figure>
+<figure class="hero-card"><img src="https://images.pexels.com/photos/278581/pexels-photo-278581.jpeg?auto=compress&cs=tinysrgb&w=900" alt="фото-приклад"><figcaption class="cap">фото-приклад</figcaption></figure>
+<div class="float-tag"><b>1800</b><span>відгуків клієнтів</span></div></div></section>
+<section class="stats"><div class="stat reveal r-zoom"><b>1800</b><span>відгуків, за даними профілю</span></div><div class="stat reveal r-zoom"><b>26,8 тис.</b><span>підписників в Instagram</span></div><div class="stat reveal r-zoom"><b>100%</b><span>ручна робота</span></div><div class="stat reveal r-zoom"><b>UA</b><span>доставка лише по Україні</span></div></section>
+<p class="kicker">Каталог</p><h2 id="catalog">Свічки <i>за настроєм</i></h2><p class="lead">Каталог за категоріями: готові послання, святкові й подарункові набори. Ціни в демо — приклади, реальний прайс підставиться перед публікацією.</p>
+<p class="demo-note">Демо: назви й ціни — приклади для вигляду сайту, перед публікацією замінити на реальні дані бізнесу. Фото — тематичні приклади, не власні фото бізнесу.</p>
+<section data-cat-block="love"><div class="cat-head"><h3>Для коханих</h3><span>романтика й зізнання</span></div><div class="grid"><article class="card reveal r-up"><div class="ph"><span class="tag">Хіт</span><img loading="lazy" src="https://images.pexels.com/photos/6693321/pexels-photo-6693321.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Свічка «Ти — моє все» — фото-приклад"><figcaption class="cap">фото-приклад · Pexels 6693321</figcaption></div>
+<div class="body"><span class="brandline">таємний напис</span><h4>Свічка «Ти — моє все»</h4><p>Напис відкривається під час горіння. Соєво-кокосовий віск, бавовняний гніт.</p>
+<div class="row"><span class="price">від 450 ₴</span><button class="add" type="button">Замовити</button></div></div></article>
+<article class="card reveal r-up"><div class="ph"><span class="tag">Ніжність</span><img loading="lazy" src="https://images.pexels.com/photos/7278978/pexels-photo-7278978.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Свічка «Обіймаю подумки» — фото-приклад"><figcaption class="cap">фото-приклад · Pexels 7278978</figcaption></div>
+<div class="body"><span class="brandline">таємний напис</span><h4>Свічка «Обіймаю подумки»</h4><p>Тепле послання для тих, хто далеко. Подарункова коробка в комплекті.</p>
+<div class="row"><span class="price">від 450 ₴</span><button class="add" type="button">Замовити</button></div></div></article>
+<article class="card reveal r-up"><div class="ph"><span class="tag">Річниця</span><img loading="lazy" src="https://images.pexels.com/photos/7233119/pexels-photo-7233119.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Свічка «Разом назавжди» — фото-приклад"><figcaption class="cap">фото-приклад · Pexels 7233119</figcaption></div>
+<div class="body"><span class="brandline">таємний напис</span><h4>Свічка «Разом назавжди»</h4><p>До річниці, весілля чи заручин. Можна додати дату в напис.</p>
+<div class="row"><span class="price">від 520 ₴</span><button class="add" type="button">Замовити</button></div></div></article></div></section>
+<section data-cat-block="thanks"><div class="cat-head"><h3>Подяка й підтримка</h3><span>теплі слова близьким</span></div><div class="grid"><article class="card reveal r-up"><div class="ph"><span class="tag">Матусі</span><img loading="lazy" src="https://images.pexels.com/photos/1603901/pexels-photo-1603901.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Свічка «Дякую, мамо» — фото-приклад"><figcaption class="cap">фото-приклад · Pexels 1603901</figcaption></div>
+<div class="body"><span class="brandline">таємний напис</span><h4>Свічка «Дякую, мамо»</h4><p>Найніжніше послання для найріднішої людини.</p>
+<div class="row"><span class="price">від 450 ₴</span><button class="add" type="button">Замовити</button></div></div></article>
+<article class="card reveal r-up"><div class="ph"><span class="tag">Підтримка</span><img loading="lazy" src="https://images.pexels.com/photos/278581/pexels-photo-278581.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Свічка «Ти сильніша, ніж думаєш» — фото-приклад"><figcaption class="cap">фото-приклад · Pexels 278581</figcaption></div>
+<div class="body"><span class="brandline">таємний напис</span><h4>Свічка «Ти сильніша, ніж думаєш»</h4><p>Слова, які хочеться чути у складний день.</p>
+<div class="row"><span class="price">від 450 ₴</span><button class="add" type="button">Замовити</button></div></div></article>
+<article class="card reveal r-up"><div class="ph"><span class="tag">Дружба</span><img loading="lazy" src="https://images.pexels.com/photos/4041392/pexels-photo-4041392.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Свічка «Дякую, що ти є» — фото-приклад"><figcaption class="cap">фото-приклад · Pexels 4041392</figcaption></div>
+<div class="body"><span class="brandline">таємний напис</span><h4>Свічка «Дякую, що ти є»</h4><p>Для подруги, сестри чи колеги — без приводу.</p>
+<div class="row"><span class="price">від 430 ₴</span><button class="add" type="button">Замовити</button></div></div></article></div></section>
+<section data-cat-block="sets"><div class="cat-head"><h3>Набори й подарунки</h3><span>готові комплекти</span></div><div class="grid"><article class="card reveal r-up"><div class="ph"><span class="tag">Набір</span><img loading="lazy" src="https://images.pexels.com/photos/6693321/pexels-photo-6693321.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Набір із двох свічок — фото-приклад"><figcaption class="cap">фото-приклад · Pexels 6693321</figcaption></div>
+<div class="body"><span class="brandline">подарунковий</span><h4>Набір із двох свічок</h4><p>Дві свічки з різними посланнями в одній коробці.</p>
+<div class="row"><span class="price">від 850 ₴</span><button class="add" type="button">Замовити</button></div></div></article>
+<article class="card reveal r-up"><div class="ph"><span class="tag">Корпоратив</span><img loading="lazy" src="https://images.pexels.com/photos/7278978/pexels-photo-7278978.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Свічки з логотипом компанії — фото-приклад"><figcaption class="cap">фото-приклад · Pexels 7278978</figcaption></div>
+<div class="body"><span class="brandline">брендування</span><h4>Свічки з логотипом компанії</h4><p>Для клієнтів і команди: напис і наліпка у вашому стилі.</p>
+<div class="row"><span class="price">за запитом</span><button class="add" type="button">Замовити</button></div></div></article>
+<article class="card reveal r-up"><div class="ph"><span class="tag">Сертифікат</span><img loading="lazy" src="https://images.pexels.com/photos/7233119/pexels-photo-7233119.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Подарунковий сертифікат — фото-приклад"><figcaption class="cap">фото-приклад · Pexels 7233119</figcaption></div>
+<div class="body"><span class="brandline">подарунковий</span><h4>Подарунковий сертифікат</h4><p>Отримувач сам обере свічку й напис.</p>
+<div class="row"><span class="price">від 500 ₴</span><button class="add" type="button">Замовити</button></div></div></article></div></section>
+<section class="panel" id="special"><div class="cols"><div><h2>Конструктор напису</h2>
+ <p>Напишіть власне послання — і побачите, як воно виглядатиме всередині свічки. У реальному сайті ця заявка одразу піде у виробництво.</p>
+ <ul><li>Будь-який текст українською</li><li>Соєво-кокосовий віск, ручна робота</li><li>Доставка по всій Україні</li></ul></div>
+ <div><div class="preview-candle"><div class="flame">🕯️</div><small>таємний напис усередині</small><div class="msg" id="msg-preview">Ти — моє все 🤍</div><small>And.Svichka · ручна робота</small></div>
+ <form style="margin-top:14px"><input id="msg-input" maxlength="60" placeholder="Ваш напис, наприклад: З днем народження, кохана!" aria-label="Текст напису">
+ <select aria-label="Аромат"><option>Аромат: ваніль і сандал</option><option>Аромат: півонія</option><option>Аромат: кава й карамель</option><option>Без аромату</option></select>
+ <input placeholder="Імʼя та телефон для замовлення" aria-label="Контакт"><button class="btn" type="submit">Замовити свою свічку</button>
+ <div class="form-ok">Демо: заявка прийнята. У реальному сайті вона піде власнику в Telegram.</div></form></div></div></section>
+<p class="kicker" id="how">Як це працює</p><h2>Три кроки — <i>і готово</i></h2><p class="lead">Замовлення без листування на пів дня: обрали, написали, отримали.</p>
+<section class="steps"><div class="step reveal r-up"><span class="n">01</span><b>Оберіть свічку</b><p>Готове послання з каталогу або власний текст у конструкторі.</p></div><div class="step reveal r-up"><span class="n">02</span><b>Ми робимо вручну</b><p>Заливаємо соєво-кокосовий віск і ховаємо напис усередині.</p></div><div class="step reveal r-up"><span class="n">03</span><b>Доставка по Україні</b><p>Надсилаємо по Україні, офіційно, як ФОП.</p></div></section>
+<p class="kicker" id="contacts">Контакти</p><h2>Завітайте <i>або напишіть</i></h2>
+<section class="contacts"><div class="contact reveal r-up"><div class="ic">✉️</div><b>Instagram</b><p>@and.svichka — там живі фото й відгуки</p></div><div class="contact reveal r-up"><div class="ic">🚚</div><b>Доставка</b><p>Лише по Україні, деталі — у профілі</p></div><div class="contact reveal r-up"><div class="ic">🧾</div><b>Офіційно</b><p>Працюємо як ФОП, 1800 відгуків</p></div></section>
+</main>
+<footer><span>And.Svichka · Instagram @and.svichka</span><span>Демо-концепт сайту · фото — приклади Pexels, ціни — приклади</span></footer>
+<div id="toast" role="status"></div><script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('.cats button').forEach(b=>b.onclick=()=>{$$('.cats button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ const c=b.dataset.cat;$$('[data-cat-block]').forEach(el=>el.classList.toggle('hidden-cat',c!=='all'&&el.dataset.catBlock!==c));
+ document.getElementById('catalog').scrollIntoView({behavior:'smooth',block:'start'})});
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)};
+$$('.add').forEach(b=>b.onclick=()=>{b.classList.add('done');b.textContent='✓ Додано';toast(b.dataset.toast||'Додано до заявки — це демо, заявка нікуди не пішла')});
+$$('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();const ok=f.querySelector('.form-ok');if(ok)ok.style.display='block';toast('Демо: форма працює, у реальному сайті заявка піде власнику')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+addEventListener('pointermove',e=>{document.documentElement.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3))},{passive:true});
+const mi=document.getElementById('msg-input'),mp=document.getElementById('msg-preview');if(mi)mi.addEventListener('input',()=>mp.textContent=mi.value.trim()||'Ти — моє все 🤍');</script></body></html>
