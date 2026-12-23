@@ -1,0 +1,688 @@
+<!doctype html>
+<!--
+ДЕМО-САЙТ ветеринарної клініки Vetis, Львів. Ціна такого сайту під ключ: $373 (демо-концепт).
+Ціни послуг, лікарі, відгуки, адреса й телефон — ПРИКЛАДИ для демо, перед публікацією замінити на реальні дані клініки.
+
+ФОТО-ПРИКЛАДКИ (реальні фото з Pexels, НЕ власні фото цієї клініки; перед публікацією замінити на фото клієнта):
+- Огляд померанського шпіца: https://www.pexels.com/photo/a-vet-holding-a-cute-pomeranian-6235242/ | файл https://images.pexels.com/photos/6235242/pexels-photo-6235242.jpeg
+- Кіт у ветеринара: https://www.pexels.com/photo/cat-at-the-veterinarian-6816859/ | файл https://images.pexels.com/photos/6816859/pexels-photo-6816859.jpeg
+- Огляд собаки: https://www.pexels.com/photo/a-dog-having-a-medical-check-up-6816858/ | файл https://images.pexels.com/photos/6816858/pexels-photo-6816858.jpeg
+- Вакцинація кота: https://www.pexels.com/photo/a-veterinarian-holding-am-injection-for-a-cat-6816869/ | файл https://images.pexels.com/photos/6816869/pexels-photo-6816869.jpeg
+- Собака на столі: https://www.pexels.com/photo/a-veterinarian-sitting-beside-a-black-dog-lying-on-the-table-6234618/ | файл https://images.pexels.com/photos/6234618/pexels-photo-6234618.jpeg
+- Шпіц на діагностичному столі: https://www.pexels.com/photo/a-pomeranian-over-the-diagnostic-table-6235111/ | файл https://images.pexels.com/photos/6235111/pexels-photo-6235111.jpeg
+-->
+<html lang="uk"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vetis — ветеринарна клініка у Львові | Демо-сайт $373</title>
+<meta name="description" content="Vetis, Львів: терапія, вакцинація, діагностика, хірургія, стоматологія для котів і собак. Демо-концепт сайту, ціни — приклади.">
+<style>
+:root{--ink:#073b3a;--mut:#52706e;--teal:#0fb5ae;--teal2:#078a86;--mint:#dff6f1;--coral:#ff7a59;--sun:#ffb84d;--line:#d7ebe7;--card:#ffffffE8;--sh:0 18px 42px #078a861f,0 4px 14px #073b3a14}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f6fcfa;color:var(--ink);overflow-x:hidden;line-height:1.5}
+a{color:inherit}
+.wrap{width:min(1180px,100%);margin-inline:auto;padding-inline:clamp(16px,4vw,40px);padding-bottom:64px}
+/* ===== живий 3D-фон з глибиною: дальній / середній / ближній шари, паралакс миша+скрол ===== */
+.depth{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;perspective:1100px;perspective-origin:50% 40%;contain:strict;background:linear-gradient(160deg,#ffffff 0%,#eafaf6 38%,#d9f3ee 68%,#fff7ee 100%)}
+.layer{position:absolute;inset:-10%;transform-style:preserve-3d;will-change:transform}
+.far{opacity:.75;filter:blur(2px);transform:translate3d(calc(var(--px,0)*-14px),calc(var(--py,0)*-10px + var(--sp,0)*-36px),-220px) scale(1.14)}
+.mid{opacity:.92;transform:translate3d(calc(var(--px,0)*-34px),calc(var(--py,0)*-22px + var(--sp,0)*-84px),-60px) scale(1.05)}
+.near{opacity:.5;filter:blur(7px);transform:translate3d(calc(var(--px,0)*-62px),calc(var(--py,0)*-38px + var(--sp,0)*-160px),120px) scale(1.03)}
+.blob{position:absolute;background:linear-gradient(140deg,#5eead4aa,#0fb5ae55 55%,#ffffff00);animation:morph 16s ease-in-out infinite alternate,moveb 22s ease-in-out infinite alternate}
+.blob.b1{width:520px;height:460px;left:-140px;top:-120px}
+.blob.b2{width:460px;height:520px;right:-160px;top:8%;background:linear-gradient(140deg,#bae6fdaa,#38bdf855 55%,#ffffff00);animation-delay:-6s}
+.blob.b3{width:560px;height:420px;left:26%;bottom:-240px;background:linear-gradient(140deg,#fde68aaa,#ffb84d44 55%,#ffffff00);animation-delay:-11s}
+@keyframes morph{0%{border-radius:58% 42% 46% 54%/52% 60% 40% 48%}50%{border-radius:42% 58% 62% 38%/58% 42% 58% 42%}100%{border-radius:64% 36% 40% 60%/44% 56% 44% 56%}}
+@keyframes moveb{to{transform:translate3d(56px,34px,0) rotate(7deg) scale(1.07)}}
+.paw{position:absolute;color:var(--teal);opacity:var(--o,.35);transform:rotate(var(--r,0deg));animation:pawfloat 11s ease-in-out var(--dl,0s) infinite alternate;filter:drop-shadow(0 16px 18px #078a8633)}
+.paw svg{display:block;width:var(--s,80px);height:auto;fill:currentColor}
+@keyframes pawfloat{to{transform:translate3d(14px,-30px,0) rotate(calc(var(--r,0deg) + 9deg))}}
+.capsule{position:absolute;width:var(--s,54px);height:calc(var(--s,54px)*2.1);border-radius:999px;background:linear-gradient(160deg,#ffffffd9,#99f6e466 45%,#0fb5ae55);border:1px solid #ffffffcc;box-shadow:inset 0 3px 8px #fff,inset -10px -14px 24px #078a8633,0 26px 38px #078a8626;display:grid;place-items:center;color:var(--teal2);font-weight:900;font-size:calc(var(--s,54px)*.62);transform:rotate(var(--r,18deg));animation:capfloat 13s ease-in-out var(--dl,0s) infinite alternate}
+@keyframes capfloat{to{transform:translate3d(-16px,-34px,0) rotate(calc(var(--r,18deg) + 12deg))}}
+.ecg{position:absolute;left:-4%;right:-4%;top:56%;height:150px;opacity:.4}
+.ecg path{fill:none;stroke:var(--teal);stroke-width:3;stroke-linecap:round;stroke-dasharray:26 18;animation:ecgrun 5s linear infinite}
+.ecg .soft{stroke:#38bdf8;stroke-width:2;opacity:.65;animation-duration:8s;animation-direction:reverse}
+@keyframes ecgrun{to{stroke-dashoffset:-352}}
+.veil{position:absolute;inset:0;background:radial-gradient(76% 60% at 50% 38%,transparent 40%,#ffffff66 100%)}
+/* ===== шапка ===== */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px max(clamp(16px,4vw,40px),calc((100vw - 1180px)/2 + 40px));background:#ffffffc9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;letter-spacing:.02em;font-size:20px}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.logo{width:50px;height:50px;flex:0 0 50px;display:grid;place-items:center;color:#fff;font-size:27px;font-weight:900;border-radius:16px 16px 16px 5px;background:linear-gradient(145deg,#2dd4bf,#078a86 58%,#065f5c);box-shadow:0 12px 26px #078a864d,inset 0 2px 6px #ffffff99,inset 0 -7px 13px #00000033;animation:logofloat 6s ease-in-out infinite;position:relative}
+.logo:after{content:"✚";position:absolute;right:-6px;top:-7px;width:19px;height:19px;display:grid;place-items:center;font-size:11px;color:#fff;background:var(--coral);border:2px solid #fff;border-radius:50%;box-shadow:0 6px 14px #ff7a5966}
+@keyframes logofloat{50%{transform:translateY(-4px) rotate(-3deg)}}
+nav{display:flex;gap:20px;font-size:14px;font-weight:700}
+nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--teal2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:850;font-size:15px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#14c8bf,#078a86);box-shadow:0 14px 30px #078a8640,inset 0 2px 5px #ffffff88;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 20px 38px #078a8655}
+.btn.coral{background:linear-gradient(120deg,#ff9671,#ff6b4a);box-shadow:0 14px 30px #ff7a594d,inset 0 2px 5px #ffffff88}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:0 8px 20px #073b3a12}
+.btn.small{padding:10px 18px;font-size:14px}
+/* ===== hero ===== */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:clamp(34px,6vw,68px) 0 30px}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border:1.5px solid #99e5de;border-radius:999px;background:#ffffffb8;color:var(--teal2);font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.badge i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 #22c55e66;animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px #22c55e00}100%{box-shadow:0 0 0 0 #22c55e00}}
+h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;letter-spacing:-.02em;margin:16px 0 14px}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--teal2),#14c8bf,var(--coral),var(--teal2));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+.sub{color:var(--mut);font-size:clamp(15.5px,2vw,18.5px);line-height:1.62;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero-note{margin-top:16px;color:var(--mut);font-size:14px}
+.hero-note b{color:var(--ink)}
+.collage{position:relative;perspective:1000px;padding-bottom:44px}
+.shot{border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 30px 58px #073b3a2b,0 8px 18px #073b3a1a;position:relative;transition:transform .35s ease;will-change:transform}
+.shot img{display:block;width:100%;aspect-ratio:6/5;object-fit:cover;transition:transform .6s ease}
+.shot:hover img{transform:scale(1.055)}
+.shot figcaption{padding:11px 16px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff}
+.shot figcaption small{font-size:11px;letter-spacing:.02em;text-transform:none;color:var(--mut);font-weight:600;text-align:right}
+.collage .main{transform:rotate(1.6deg)}
+.collage .mini{position:absolute;left:-26px;bottom:0;width:47%;transform:rotate(-4deg);border:5px solid #fff;border-radius:20px}
+.collage .mini img{aspect-ratio:5/4}
+.float-badge{position:absolute;right:-8px;top:18px;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:#ffffffee;box-shadow:var(--sh);font-size:13px;font-weight:800;animation:badgefloat 5s ease-in-out infinite}
+.float-badge span{color:var(--mut);font-weight:600;display:block;font-size:11.5px}
+.heart{color:var(--coral);font-size:22px;animation:beat 1.15s ease-in-out infinite}
+@keyframes beat{18%{transform:scale(1.28)}36%{transform:scale(1)}52%{transform:scale(1.18)}}
+@keyframes badgefloat{50%{transform:translateY(-10px) rotate(1.5deg)}}
+.float-chip{position:absolute;right:6px;bottom:52px;z-index:2;padding:9px 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:800;box-shadow:var(--sh);animation:badgefloat 6.5s ease-in-out -2s infinite}
+/* ===== біжучий рядок + цифри ===== */
+.marquee{overflow:hidden;border-block:1.5px solid var(--line);background:#ffffffa8;padding:11px 0;margin:6px 0 26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee div{display:flex;gap:44px;width:max-content;white-space:nowrap;font-weight:850;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--teal2);animation:marq 26s linear infinite}
+.marquee span b{color:var(--coral)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.stat{padding:17px 18px;border-radius:20px;background:var(--card);border:1px solid #fff;box-shadow:var(--sh);backdrop-filter:blur(8px)}
+.stat b{font-size:29px;color:var(--teal2);letter-spacing:-.02em}
+.stat span{display:block;color:var(--mut);margin-top:2px;font-size:13.5px}
+/* ===== секції ===== */
+h2{font-size:clamp(28px,4.4vw,44px);letter-spacing:-.02em;line-height:1.12;margin:52px 0 8px}
+h2 em{font-style:normal;color:var(--teal2)}
+.lead{color:var(--mut);margin-bottom:20px;line-height:1.62;max-width:62em}
+.demo-tag{display:inline-block;padding:3px 10px;border-radius:999px;background:#fff3e8;border:1px solid #ffd9bd;color:#b45a1b;font-size:12px;font-weight:800;vertical-align:middle}
+/* категорії зверху — НЕ липкі */
+.tabs{position:static;display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px;padding:9px;background:#ffffffb3;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 26px #073b3a10;backdrop-filter:blur(10px)}
+.tabs button{padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;transition:.22s}
+.tabs button small{color:var(--mut);font-weight:700}
+.tabs button:hover{transform:translateY(-2px);border-color:#99e5de}
+.tabs button.on{background:linear-gradient(120deg,#14c8bf,#078a86);color:#fff;border-color:transparent;box-shadow:0 10px 22px #078a8640}
+.tabs button.on small{color:#d9fff9}
+.catblock{scroll-margin-top:92px;margin-top:20px;padding:18px;border-radius:26px;border:1px solid #ffffff;background:#ffffff8c;box-shadow:0 14px 34px #073b3a12;backdrop-filter:blur(8px)}
+.catblock.hl{border-color:#5eead4;box-shadow:0 22px 46px #078a862e,0 0 0 2px #5eead466}
+.cathead{display:flex;align-items:center;gap:13px;font-size:clamp(20px,3vw,27px);letter-spacing:-.01em;margin-bottom:5px}
+.cathead .cv{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;font-size:21px;border-radius:15px 15px 15px 5px;color:#fff;box-shadow:0 10px 22px #073b3a26,inset 0 2px 5px #ffffff88;animation:badgefloat 7s ease-in-out infinite}
+.cathead:after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,#5eead4,transparent)}
+.cat-sub{color:var(--mut);font-size:13.5px;margin:0 0 14px 57px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;perspective:1100px;align-items:stretch}
+.card{display:flex;flex-direction:column;padding:17px;border-radius:20px;background:var(--card);border:1px solid #fff;box-shadow:0 14px 32px #073b3a14;transition:box-shadow .3s;transform-style:preserve-3d;height:100%}
+.card:hover{box-shadow:0 26px 48px #078a8629}
+.card .dot{width:40px;height:40px;display:grid;place-items:center;font-size:19px;border-radius:13px;margin-bottom:11px;box-shadow:inset 0 2px 5px #ffffffaa,0 8px 18px #073b3a1c;transform:translateZ(26px)}
+.card h3{font-size:16.5px;line-height:1.3;margin-bottom:6px}
+.card p{color:var(--mut);font-size:13.5px;line-height:1.52;margin-bottom:11px}
+.price{margin-top:auto;display:inline-flex;align-self:flex-start;padding:4px 11px;border-radius:999px;background:var(--mint);color:var(--teal2);font-weight:900;font-size:14.5px}
+.price small{font-weight:700;color:var(--mut);margin-left:5px}
+/* різна геометрія карток по категоріях — не монотонно */
+.cat-v2 .card{border-radius:20px 20px 20px 6px}.cat-v3 .card{border-radius:6px 20px 20px 20px}
+.cat-v4 .card{border-radius:20px 6px 20px 20px}.cat-v5 .card{border-radius:20px 20px 6px 20px}
+.cat-v6 .card{border-radius:16px}
+.d-teal{background:linear-gradient(135deg,#99f6e4,#ccfbf1)}.d-sky{background:linear-gradient(135deg,#bae6fd,#e0f2fe)}
+.d-coral{background:linear-gradient(135deg,#fec9b8,#ffe4d6)}.d-sun{background:linear-gradient(135deg,#fde68a,#fef3c7)}
+.d-lilac{background:linear-gradient(135deg,#ddd6fe,#ede9fe)}.d-mint{background:linear-gradient(135deg,#a7f3d0,#d1fae5)}
+/* ===== лікарі / галерея / відгуки ===== */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;align-items:stretch}
+.person{display:flex;flex-direction:column;align-items:center;text-align:center;padding:21px 15px;border-radius:22px;background:var(--card);border:1px solid #fff;box-shadow:var(--sh);height:100%}
+.avatar{width:72px;height:72px;margin-bottom:11px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:900;color:#fff;box-shadow:0 14px 28px #073b3a2b,inset 0 3px 8px #ffffff99;transition:transform .35s}
+.person:hover .avatar{transform:scale(1.09) rotate(-5deg)}
+.av1{background:conic-gradient(from 40deg,#14c8bf,#078a86,#5eead4,#14c8bf)}
+.av2{background:conic-gradient(from 140deg,#38bdf8,#078a86,#bae6fd,#38bdf8)}
+.av3{background:conic-gradient(from 220deg,#ff9671,#ffb84d,#ff7a59,#ff9671)}
+.av4{background:conic-gradient(from 300deg,#a78bfa,#14c8bf,#ddd6fe,#a78bfa)}
+.person p{color:var(--mut);font-size:13.5px;margin:4px 0}
+.stars{color:#f59e0b;font-weight:800;font-size:14px}
+.person .stars{margin-top:auto;padding-top:8px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;perspective:1100px;align-items:stretch}
+.gallery .shot{height:100%}
+.gallery .tile{position:absolute;width:50.5%;height:50.5%;z-index:2;background:linear-gradient(145deg,#5eead4,#0fb5ae 60%,#078a86);box-shadow:inset 0 2px 8px #ffffff99,inset -10px -12px 22px #065f5c55;transition:transform 1s cubic-bezier(.2,.75,.25,1),opacity .8s ease;transition-delay:var(--td,0s);pointer-events:none}
+.tile.t0{left:0;top:0}.tile.t1{right:0;top:0}.tile.t2{left:0;bottom:0}.tile.t3{right:0;bottom:0}
+.shot.on .t0{transform:translate(-106%,-106%) rotate(-14deg);opacity:0}
+.shot.on .t1{transform:translate(106%,-106%) rotate(14deg);opacity:0}
+.shot.on .t2{transform:translate(-106%,106%) rotate(12deg);opacity:0}
+.shot.on .t3{transform:translate(106%,106%) rotate(-12deg);opacity:0}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;align-items:stretch}
+.review{display:flex;flex-direction:column;padding:19px;border-radius:20px;background:var(--card);border:1px solid #fff;box-shadow:var(--sh);line-height:1.6;height:100%}
+.review p{color:var(--mut);font-size:14.5px;margin-top:7px}
+.review b{margin-top:auto;padding-top:11px}
+.review b span{display:block;color:var(--mut);font-weight:600;font-size:12.5px}
+/* ===== вакцинація і документи ===== */
+.vax{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:stretch}
+.panel{padding:22px;border-radius:24px;background:var(--card);border:1px solid #fff;box-shadow:var(--sh)}
+.panel h3{font-size:20px;margin-bottom:6px}
+.panel .hint{color:var(--mut);font-size:13.5px;margin-bottom:15px}
+.vax-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.vax-tabs button{padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;transition:.22s}
+.vax-tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.timeline{display:grid;gap:0}
+.tl{display:grid;grid-template-columns:104px 22px 1fr;gap:10px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tl:last-child{border-bottom:0}
+.tl time{font-weight:900;color:var(--teal2);font-size:13.5px;padding-top:1px}
+.tl i{width:13px;height:13px;margin-top:4px;border-radius:50%;background:#fff;border:3.5px solid var(--teal);box-shadow:0 0 0 4px var(--mint)}
+.tl b{display:block;font-size:14.5px}.tl span{color:var(--mut);font-size:13px}
+.docs{list-style:none;display:grid;gap:11px}
+.docs li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px}
+.docs li:before{content:"✓";flex:0 0 23px;width:23px;height:23px;display:grid;place-items:center;border-radius:8px;background:var(--mint);color:var(--teal2);font-weight:900;font-size:13px}
+.docs small{display:block;color:var(--mut);font-size:12.5px}
+/* ===== графік запису ===== */
+.sched{padding:20px;border-radius:26px;background:#ffffffd9;border:1px solid #fff;box-shadow:var(--sh);backdrop-filter:blur(10px)}
+.sched-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.sched-head h3{font-size:23px}
+.sched-views{display:flex;gap:6px;padding:5px;border-radius:999px;background:var(--mint)}
+.sched-views button{padding:9px 16px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:13.5px;font-weight:850;cursor:pointer;color:var(--mut);transition:.22s}
+.sched-views button.on{background:#fff;color:var(--ink);box-shadow:0 6px 16px #073b3a1c}
+.sched-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 13px}
+.sched-nav b{font-size:16.5px;text-transform:capitalize;text-align:center}
+.sched-nav button{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--teal2);transition:.2s}
+.sched-nav button:hover{background:var(--mint);transform:scale(1.07)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.cal .dow{text-align:center;font-size:12px;font-weight:850;color:var(--mut);text-transform:uppercase;padding:2px 0}
+.cal button{padding:9px 3px 8px;border-radius:15px;border:1.5px solid var(--line);background:#fff;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:.2s;overflow:hidden}
+.cal button b{font-size:16px;line-height:1.1}
+.cal button small{font-size:10.5px;line-height:1.25;font-weight:750;color:#16a34a;text-align:center;overflow-wrap:anywhere}
+.cal button:hover:not(:disabled){border-color:#5eead4;transform:translateY(-2px)}
+.cal button.sel{background:linear-gradient(145deg,#14c8bf,#078a86);border-color:transparent;color:#fff;box-shadow:0 12px 24px #078a8640}
+.cal button.sel small{color:#d9fff9}
+.cal button:disabled{opacity:.48;cursor:not-allowed;background:#f4f8f7}
+.cal button:disabled small{color:var(--mut)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.week article{padding:15px 8px;border-radius:18px;border:1.5px solid var(--line);background:#fff;text-align:center;cursor:pointer;transition:.22s;overflow:hidden}
+.week article:hover{border-color:#5eead4;transform:translateY(-3px)}
+.week article.sel{background:linear-gradient(160deg,#14c8bf,#078a86);color:#fff;border-color:transparent;box-shadow:0 14px 28px #078a8640}
+.week .dnum{font-size:27px;font-weight:900;margin:5px 0;line-height:1.1}
+.week small{display:block;font-size:11.5px;line-height:1.35;font-weight:800;overflow-wrap:anywhere}
+.week .freehours{color:#16a34a}.week .closed{color:var(--mut)}
+.week article.sel small{color:#d9fff9}
+.slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.slots button{padding:12px 4px;border-radius:16px;border:1.5px solid #bbf0d2;background:#f0fdf4;font:inherit;font-weight:900;font-size:15.5px;cursor:pointer;transition:.2s;color:var(--ink)}
+.slots button small{display:block;font-size:11px;font-weight:800;color:#16a34a;margin-top:2px}
+.slots button:hover:not(:disabled){transform:translateY(-2px);border-color:#4ade80}
+.slots button.sel{background:linear-gradient(145deg,#14c8bf,#078a86);color:#fff;border-color:transparent;box-shadow:0 12px 24px #078a8640}
+.slots button.sel small{color:#d9fff9}
+.slots button:disabled{background:#f1f5f4;border-color:var(--line);color:#9db4b1;cursor:not-allowed;text-decoration:line-through}
+.slots button:disabled small{color:#9db4b1;text-decoration:none}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;font-size:13px;color:var(--mut);font-weight:700}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.sched-picked{margin-top:13px;padding:13px 16px;border-radius:16px;background:var(--mint);font-weight:750;font-size:14.5px}
+/* ===== запис / контакти ===== */
+.book{display:grid;grid-template-columns:.92fr 1.08fr;gap:26px;padding:26px;border-radius:28px;color:#fff;background:linear-gradient(140deg,#065f5cf2,#078a86e6 55%,#0fb5aed9),radial-gradient(60% 90% at 92% 0,#5eead488,transparent);box-shadow:0 32px 64px #078a8640;align-items:stretch}
+.book .logo{width:76px;height:76px;flex-basis:76px;font-size:40px;border-radius:22px 22px 22px 7px}
+.book h3{font-size:27px;margin:15px 0 7px}
+.book p{color:#d9fff9;line-height:1.65;font-size:14.5px}
+.book .contacts{margin-top:16px;display:grid;gap:9px;font-size:14.5px}
+.book .contacts a{color:#fff;font-weight:850;text-decoration:none}
+form{display:grid;gap:11px;align-content:start}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+input,select,textarea{width:100%;padding:13px 15px;border-radius:14px;border:1.5px solid #ffffff55;background:#ffffff1f;color:#fff;font:inherit;font-size:14.5px}
+input::placeholder,textarea::placeholder{color:#c9f5ef}
+select option{color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #5eead4;outline-offset:1px}
+form .btn.coral{padding:15px;font-size:16px}
+footer{padding:30px max(clamp(16px,4vw,40px),calc((100vw - 1180px)/2 + 40px));border-top:1px solid var(--line);background:#ffffffb8;color:var(--mut);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+footer b{color:var(--ink)}
+.call-fab{position:fixed;right:16px;bottom:16px;z-index:30;display:none;align-items:center;gap:8px;padding:14px 20px;border-radius:999px;background:linear-gradient(120deg,#ff9671,#ff6b4a);color:#fff;font-weight:900;text-decoration:none;box-shadow:0 18px 38px #ff7a5966;animation:badgefloat 5s ease-in-out infinite}
+/* ===== поява: різні напрямки ===== */
+.reveal{opacity:0;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.75,.25,1);transition-delay:var(--d,0s)}
+.r-left{transform:translateX(-64px) rotateY(30deg);transform-origin:left center}
+.r-right{transform:translateX(64px) rotateY(-30deg);transform-origin:right center}
+.r-top{transform:translateY(-52px) rotateX(-42deg);transform-origin:top center}
+.r-bottom{transform:translateY(52px) rotateX(40deg);transform-origin:bottom center}
+.r-zoom{transform:scale(.8) rotateY(20deg)}
+.r-flip{transform:rotateX(78deg) translateY(26px);transform-origin:center 120%}
+.reveal.on{opacity:1;transform:none}
+@media(max-width:900px){
+ nav{display:none}
+ .hero{grid-template-columns:1fr;gap:26px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vax,.book{grid-template-columns:1fr}
+ .slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .week{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .near{opacity:.32}
+}
+@media(max-width:640px){
+ header{padding-block:8px}.brand{font-size:17px}.logo{width:44px;height:44px;flex-basis:44px;font-size:23px}
+ header .btn{padding:10px 14px;font-size:13px}
+ .stats,.team,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reviews{grid-template-columns:1fr}
+ .collage .mini{left:-4px}
+ .float-badge{right:2px}
+ .tabs{gap:7px;padding:8px}
+ .tabs button{flex:1 1 calc(50% - 7px);padding:10px 7px;font-size:13px}
+ .catblock{padding:13px;border-radius:21px}
+ .cat-sub{margin-left:0}
+ .cal{gap:5px}.cal button{padding:7px 1px;border-radius:12px}.cal button b{font-size:14.5px}.cal button small{font-size:9.5px}
+ .week{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+ form .row{grid-template-columns:1fr}
+ .book{padding:20px}
+ .call-fab{display:inline-flex}
+ .tl{grid-template-columns:86px 20px 1fr}
+}
+@media(max-width:400px){
+ .grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gallery,.team{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+ .layer{transform:none!important}
+ .gallery .tile{display:none}
+}
+</style></head><body>
+
+<!-- живий 3D-фон: морфінг-блоби далеко, лапки й капсули-хрести посередині, розмиті лапки близько -->
+<div class="depth" aria-hidden="true">
+ <div class="layer far">
+  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+  <span class="paw" style="left:8%;top:14%;--s:120px;--r:-18deg;--o:.22;--dl:-2s"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="10" ry="14" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="10" ry="15" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="10" ry="15" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="10" ry="14" transform="rotate(18 83 42)"/></svg></span>
+  <span class="paw" style="right:10%;top:62%;--s:150px;--r:22deg;--o:.18;--dl:-7s;color:#38bdf8"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="10" ry="14" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="10" ry="15" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="10" ry="15" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="10" ry="14" transform="rotate(18 83 42)"/></svg></span>
+ </div>
+ <div class="layer mid">
+  <svg class="ecg" viewBox="0 0 1600 150" preserveAspectRatio="none"><path d="M0 78 H330 l28-44 34 88 26-62 18 18 H760 l28-44 34 88 26-62 18 18 H1190 l28-44 34 88 26-62 18 18 H1600"/><path class="soft" d="M0 104 H470 l24-34 30 68 22-48 16 14 H1010 l24-34 30 68 22-48 16 14 H1600"/></svg>
+  <span class="paw" style="left:4%;top:46%;--s:74px;--r:14deg;--o:.4;--dl:-4s"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="10" ry="14" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="10" ry="15" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="10" ry="15" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="10" ry="14" transform="rotate(18 83 42)"/></svg></span>
+  <span class="paw" style="right:5%;top:22%;--s:62px;--r:-24deg;--o:.42;--dl:-1s;color:#ff7a59"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="10" ry="14" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="10" ry="15" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="10" ry="15" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="10" ry="14" transform="rotate(18 83 42)"/></svg></span>
+  <span class="paw" style="left:42%;top:86%;--s:56px;--r:30deg;--o:.34;--dl:-9s;color:#38bdf8"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="10" ry="14" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="10" ry="15" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="10" ry="15" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="10" ry="14" transform="rotate(18 83 42)"/></svg></span>
+  <i class="capsule" style="right:14%;top:70%;--s:42px;--r:24deg;--dl:-5s">✚</i>
+  <i class="capsule" style="left:16%;top:8%;--s:34px;--r:-20deg;--dl:-3s">✚</i>
+  <i class="capsule" style="left:64%;top:40%;--s:28px;--r:38deg;--dl:-10s">✚</i>
+ </div>
+ <div class="layer near">
+  <span class="paw" style="left:-3%;top:66%;--s:190px;--r:-14deg;--o:.5;--dl:-6s"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="10" ry="14" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="10" ry="15" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="10" ry="15" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="10" ry="14" transform="rotate(18 83 42)"/></svg></span>
+  <span class="paw" style="right:-2%;top:6%;--s:160px;--r:26deg;--o:.45;--dl:-2s;color:#38bdf8"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="10" ry="14" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="10" ry="15" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="10" ry="15" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="10" ry="14" transform="rotate(18 83 42)"/></svg></span>
+  <i class="capsule" style="right:6%;top:84%;--s:58px;--r:-28deg;--dl:-8s">✚</i>
+ </div>
+ <div class="veil"></div>
+</div>
+
+<header>
+ <a class="brand" href="#top"><span class="logo">V</span><span>Vetis<small>ветеринарна клініка · Львів</small></span></a>
+ <nav><a href="#services">Послуги й ціни</a><a href="#doctors">Лікарі</a><a href="#vax">Вакцинація</a><a href="#schedule">Графік</a><a href="#contacts">Контакти</a></nav>
+ <a class="btn small" href="tel:+380670000000">📞 +380 67 000 00 00</a>
+</header>
+
+<main class="wrap" id="top">
+<section class="hero">
+ <div>
+  <span class="badge"><i></i> Львів · прийом сьогодні до 21:00</span>
+  <h1>Турбота, якій довіряють <em>найрідніших</em> — котів і собак</h1>
+  <p class="sub">Терапія, вакцинація, діагностика, хірургія та стоматологія в одній клініці. Спокійний огляд без стресу, чесний план лікування й ціна, названа до початку.</p>
+  <div class="cta">
+   <a class="btn coral" href="#book">Записатися на прийом</a>
+   <a class="btn ghost" href="#services">Дивитися послуги й ціни</a>
+  </div>
+  <p class="hero-note">🚑 Невідкладна допомога — <b>за телефоном одразу</b> · Пн–Сб 09:00–21:00 · неділя — вихідний</p>
+ </div>
+ <div class="collage">
+  <div class="float-badge"><span class="heart">♥</span><span>Пульс у нормі<span>моніторинг на кожному прийомі</span></span></div>
+  <figure class="shot main tilt"><img src="https://images.pexels.com/photos/6235242/pexels-photo-6235242.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Фото-приклад: ветеринар оглядає померанського шпіца" loading="eager" decoding="async" referrerpolicy="no-referrer"><figcaption>Vetis · огляд без стресу<small>фото-приклад · Pexels</small></figcaption></figure>
+  <figure class="shot mini tilt"><img src="https://images.pexels.com/photos/6816859/pexels-photo-6816859.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Фото-приклад: кіт на огляді у ветеринара" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Коти — окремий кабінет<small>фото-приклад · Pexels</small></figcaption></figure>
+  <div class="float-chip">🐾 4,9 ★ · відгуки власників</div>
+ </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+ <span>Терапія <b>✚</b></span><span>Вакцинація <b>✚</b></span><span>УЗД і аналізи <b>✚</b></span><span>Хірургія <b>✚</b></span><span>Стоматологія <b>✚</b></span><span>Чіпування і паспорти <b>✚</b></span><span>Стаціонар <b>✚</b></span>
+ <span>Терапія <b>✚</b></span><span>Вакцинація <b>✚</b></span><span>УЗД і аналізи <b>✚</b></span><span>Хірургія <b>✚</b></span><span>Стоматологія <b>✚</b></span><span>Чіпування і паспорти <b>✚</b></span><span>Стаціонар <b>✚</b></span>
+</div></div>
+
+<section class="stats">
+ <div class="stat reveal r-bottom"><b><span data-count="12">0</span> років</b><span>досвіду клініки</span></div>
+ <div class="stat reveal r-bottom" style="--d:.1s"><b><span data-count="8400">0</span>+</b><span>пацієнтів під наглядом</span></div>
+ <div class="stat reveal r-bottom" style="--d:.2s"><b>4,9 ★</b><span>середня оцінка власників</span></div>
+ <div class="stat reveal r-bottom" style="--d:.3s"><b><span data-count="25">0</span> хв</b><span>середній час очікування аналізів</span></div>
+</section>
+
+<h2 id="services" class="reveal r-left">Послуги та <em>ціни</em> <span class="demo-tag">демо: ціни — приклади</span></h2>
+<p class="lead">Оберіть категорію зверху — перейдемо до неї. Нижче завжди повний список послуг по категоріях. Точну вартість підтверджуємо після огляду, до початку лікування.</p>
+<div class="tabs" role="tablist" aria-label="Категорії послуг">
+ <button class="on" data-t="cat-therapy">🩺 Терапія <small>· 4</small></button>
+ <button data-t="cat-vax">💉 Вакцинація <small>· 4</small></button>
+ <button data-t="cat-diag">🔬 Діагностика <small>· 4</small></button>
+ <button data-t="cat-surg">✚ Хірургія <small>· 4</small></button>
+ <button data-t="cat-dent">🦷 Стоматологія <small>· 4</small></button>
+ <button data-t="cat-care">🐾 Догляд <small>· 4</small></button>
+</div>
+
+<section class="catblock cat-v1" id="cat-therapy">
+ <h3 class="cathead"><span class="cv" style="background:linear-gradient(145deg,#14c8bf,#078a86)">🩺</span>Терапія та огляд</h3>
+ <p class="cat-sub">Первинний прийом, лікування внутрішніх хвороб, контроль хронічних станів</p>
+ <div class="grid">
+  <article class="card reveal r-left"><div class="dot d-teal">🩺</div><h3>Первинний огляд</h3><p>Повний клінічний огляд, вага, температура, план обстеження</p><span class="price">450 ₴</span></article>
+  <article class="card reveal r-top" style="--d:.1s"><div class="dot d-sky">🔁</div><h3>Повторний прийом</h3><p>Контроль лікування протягом 14 днів після першого візиту</p><span class="price">300 ₴</span></article>
+  <article class="card reveal r-zoom" style="--d:.2s"><div class="dot d-coral">🚑</div><h3>Невідкладна допомога</h3><p>Стабілізація стану, кисень, інфузії, моніторинг пульсу</p><span class="price">від 900 ₴</span></article>
+  <article class="card reveal r-right" style="--d:.3s"><div class="dot d-mint">🏠</div><h3>Виїзд лікаря додому</h3><p>Огляд і базові процедури вдома, Львів у межах міста</p><span class="price">від 1 200 ₴</span></article>
+ </div>
+</section>
+
+<section class="catblock cat-v2" id="cat-vax">
+ <h3 class="cathead"><span class="cv" style="background:linear-gradient(145deg,#38bdf8,#0284c7)">💉</span>Вакцинація та профілактика</h3>
+ <p class="cat-sub">Комплексні вакцини, сказ, обробки від паразитів, нагадування про ревакцинацію</p>
+ <div class="grid">
+  <article class="card reveal r-right"><div class="dot d-sky">🐶</div><h3>Комплексна вакцина — собака</h3><p>Чума, парво, гепатит, лептоспіроз + огляд перед щепленням</p><span class="price">850 ₴</span></article>
+  <article class="card reveal r-bottom" style="--d:.1s"><div class="dot d-lilac">🐱</div><h3>Комплексна вакцина — кіт</h3><p>Панлейкопенія, ринотрахеїт, каліцивіроз + огляд</p><span class="price">780 ₴</span></article>
+  <article class="card reveal r-flip" style="--d:.2s"><div class="dot d-coral">🛡️</div><h3>Вакцина від сказу</h3><p>З відміткою у ветеринарному паспорті тварини</p><span class="price">420 ₴</span></article>
+  <article class="card reveal r-left" style="--d:.3s"><div class="dot d-mint">🪱</div><h3>Обробка від паразитів</h3><p>Глисти, блохи й кліщі: підбір препарату за вагою</p><span class="price">від 280 ₴<small>+ препарат</small></span></article>
+ </div>
+</section>
+
+<section class="catblock cat-v3" id="cat-diag">
+ <h3 class="cathead"><span class="cv" style="background:linear-gradient(145deg,#a78bfa,#7c3aed)">🔬</span>Діагностика</h3>
+ <p class="cat-sub">Власна лабораторія, УЗД і рентген — результат у день звернення</p>
+ <div class="grid">
+  <article class="card reveal r-zoom"><div class="dot d-lilac">🩸</div><h3>Аналіз крові</h3><p>Загальний + біохімія, результат за 25–40 хвилин</p><span class="price">950 ₴</span></article>
+  <article class="card reveal r-left" style="--d:.1s"><div class="dot d-sky">📡</div><h3>УЗД черевної порожнини</h3><p>Печінка, нирки, сечовий міхур, висновок лікаря</p><span class="price">800 ₴</span></article>
+  <article class="card reveal r-top" style="--d:.2s"><div class="dot d-teal">🩻</div><h3>Цифровий рентген</h3><p>Одна проєкція, знімок надсилаємо власнику</p><span class="price">650 ₴<small>/ проєкція</small></span></article>
+  <article class="card reveal r-right" style="--d:.3s"><div class="dot d-sun">🧫</div><h3>Аналіз сечі / зішкріб шкіри</h3><p>Мікроскопія та експрес-тести в клініці</p><span class="price">від 380 ₴</span></article>
+ </div>
+</section>
+
+<section class="catblock cat-v4" id="cat-surg">
+ <h3 class="cathead"><span class="cv" style="background:linear-gradient(145deg,#ff9671,#ff6b4a)">✚</span>Хірургія</h3>
+ <p class="cat-sub">Газовий наркоз, моніторинг, стаціонар і контроль після операції</p>
+ <div class="grid">
+  <article class="card reveal r-bottom"><div class="dot d-coral">🐱</div><h3>Стерилізація кішки</h3><p>Операція, наркоз, попона й контрольний огляд</p><span class="price">2 400 ₴</span></article>
+  <article class="card reveal r-flip" style="--d:.1s"><div class="dot d-teal">🐶</div><h3>Кастрація собаки</h3><p>За вагою тварини, знеболення на 3 дні включено</p><span class="price">від 2 800 ₴</span></article>
+  <article class="card reveal r-left" style="--d:.2s"><div class="dot d-sky">🩹</div><h3>Обробка ран і швів</h3><p>Санація, пов'язка, план домашнього догляду</p><span class="price">від 550 ₴</span></article>
+  <article class="card reveal r-zoom" style="--d:.3s"><div class="dot d-mint">🛏️</div><h3>Стаціонар</h3><p>Цілодобовий нагляд, інфузії, фото-звіт власнику</p><span class="price">1 100 ₴<small>/ доба</small></span></article>
+ </div>
+</section>
+
+<section class="catblock cat-v5" id="cat-dent">
+ <h3 class="cathead"><span class="cv" style="background:linear-gradient(145deg,#ffb84d,#f59e0b)">🦷</span>Стоматологія</h3>
+ <p class="cat-sub">Ультразвукова чистка, лікування й видалення зубів під контролем анестезіолога</p>
+ <div class="grid">
+  <article class="card reveal r-left"><div class="dot d-sun">✨</div><h3>УЗ-чистка зубів</h3><p>Зняття каменю, полірування, огляд ротової порожнини</p><span class="price">від 1 900 ₴</span></article>
+  <article class="card reveal r-top" style="--d:.1s"><div class="dot d-coral">🦷</div><h3>Видалення зуба</h3><p>Просте й складне, зі знеболенням і контролем</p><span class="price">від 600 ₴<small>/ зуб</small></span></article>
+  <article class="card reveal r-right" style="--d:.2s"><div class="dot d-teal">🔍</div><h3>Стоматологічний огляд</h3><p>Оцінка ясен і зубів, план лікування вдома</p><span class="price">350 ₴</span></article>
+  <article class="card reveal r-bottom" style="--d:.3s"><div class="dot d-sky">🪥</div><h3>Домашній догляд за зубами</h3><p>Підбір щітки й пасти, навчання власника</p><span class="price">250 ₴</span></article>
+ </div>
+</section>
+
+<section class="catblock cat-v6" id="cat-care">
+ <h3 class="cathead"><span class="cv" style="background:linear-gradient(145deg,#34d399,#059669)">🐾</span>Догляд і документи</h3>
+ <p class="cat-sub">Грумінг, кігті, чіпування, паспорти й довідки для подорожей</p>
+ <div class="grid">
+  <article class="card reveal r-right"><div class="dot d-mint">✂️</div><h3>Стрижка кігтів</h3><p>Коти й собаки, спокійна фіксація без стресу</p><span class="price">200 ₴</span></article>
+  <article class="card reveal r-zoom" style="--d:.1s"><div class="dot d-sun">🛁</div><h3>Гігієнічний грумінг</h3><p>Купання, вичісування, чистка вух і лап</p><span class="price">від 700 ₴</span></article>
+  <article class="card reveal r-bottom" style="--d:.2s"><div class="dot d-sky">📟</div><h3>Чіпування</h3><p>Мікрочип + внесення даних у реєстр</p><span class="price">750 ₴</span></article>
+  <article class="card reveal r-left" style="--d:.3s"><div class="dot d-lilac">📘</div><h3>Ветеринарний паспорт</h3><p>Оформлення й заповнення, відмітки про щеплення</p><span class="price">300 ₴</span></article>
+ </div>
+</section>
+
+<h2 id="doctors" class="reveal r-bottom">Наші <em>лікарі</em> <span class="demo-tag">демо: імена — приклади</span></h2>
+<p class="lead">Кожен пацієнт закріплений за своїм лікарем — історія хвороби, аналізи й щеплення завжди під рукою.</p>
+<section class="team">
+ <article class="person reveal r-flip"><div class="avatar av1">О</div><h3>Олена Ковальчук</h3><p>Головний лікар · терапевт<br>14 років досвіду</p><div class="stars">★★★★★ 5,0</div></article>
+ <article class="person reveal r-left" style="--d:.1s"><div class="avatar av2">М</div><h3>Марко Шевчук</h3><p>Хірург · анестезіолог<br>11 років досвіду</p><div class="stars">★★★★★ 4,9</div></article>
+ <article class="person reveal r-top" style="--d:.2s"><div class="avatar av3">С</div><h3>Софія Мельник</h3><p>Діагностика · УЗД<br>8 років досвіду</p><div class="stars">★★★★★ 4,9</div></article>
+ <article class="person reveal r-right" style="--d:.3s"><div class="avatar av4">А</div><h3>Андрій Бойко</h3><p>Стоматолог · дерматолог<br>9 років досвіду</p><div class="stars">★★★★★ 4,8</div></article>
+</section>
+
+<h2 class="reveal r-zoom">Атмосфера <em>клініки</em></h2>
+<p class="lead">Окремі зони для котів і собак, тихі кабінети й ніяких черг у коридорі. <span class="demo-tag">фото — приклади з Pexels, замінимо на фото клініки</span></p>
+<section class="gallery">
+ <figure class="shot tilt"><img src="https://images.pexels.com/photos/6816858/pexels-photo-6816858.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Фото-приклад: огляд собаки у ветеринара" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Огляд<small>фото-приклад · Pexels</small></figcaption></figure>
+ <figure class="shot tilt"><img src="https://images.pexels.com/photos/6816869/pexels-photo-6816869.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Фото-приклад: вакцинація кота" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Вакцинація<small>фото-приклад · Pexels</small></figcaption></figure>
+ <figure class="shot tilt"><img src="https://images.pexels.com/photos/6234618/pexels-photo-6234618.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Фото-приклад: собака на оглядовому столі" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Діагностика<small>фото-приклад · Pexels</small></figcaption></figure>
+ <figure class="shot tilt"><img src="https://images.pexels.com/photos/6235111/pexels-photo-6235111.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Фото-приклад: шпіц на діагностичному столі" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Пацієнти<small>фото-приклад · Pexels</small></figcaption></figure>
+</section>
+
+<h2 id="vax" class="reveal r-left">Вакцинація і <em>документи</em></h2>
+<p class="lead">Не треба тримати графік у голові: нагадаємо про ревакцинацію й обробки, а паспорт і чіп оформимо на місці.</p>
+<section class="vax">
+ <div class="panel reveal r-left">
+  <h3>💉 Графік щеплень</h3>
+  <p class="hint">Оберіть, хто ваш улюбленець, — покажемо типову схему. Точний графік складає лікар після огляду.</p>
+  <div class="vax-tabs" role="tablist">
+   <button class="on" data-vax="puppy">🐶 Цуценя</button>
+   <button data-vax="kitten">🐱 Кошеня</button>
+   <button data-vax="adult">🐾 Доросла тварина</button>
+  </div>
+  <div class="timeline" id="vax-body"></div>
+ </div>
+ <div class="panel reveal r-right" style="--d:.12s">
+  <h3>📘 Документи без біганини</h3>
+  <p class="hint">Що оформлюємо в клініці та що взяти з собою на перший візит.</p>
+  <ul class="docs">
+   <li><span><b>Ветеринарний паспорт</b><small>усі щеплення й обробки в одному документі</small></span></li>
+   <li><span><b>Мікрочип і реєстр</b><small>обов'язковий для подорожей за кордон</small></span></li>
+   <li><span><b>Довідка для подорожі</b><small>підкажемо вимоги країни й строки оформлення</small></span></li>
+   <li><span><b>Історія хвороби онлайн</b><small>аналізи та призначення надсилаємо власнику</small></span></li>
+   <li><span><b>На перший візит візьміть</b><small>паспорт тварини (якщо є) і список ліків, які даєте</small></span></li>
+  </ul>
+  <a class="btn small" style="margin-top:18px" href="#book">Записатися на вакцинацію</a>
+ </div>
+</section>
+
+<h2 class="reveal r-bottom">Відгуки <em>власників</em> <span class="demo-tag">демо: відгуки — приклади</span></h2>
+<p class="lead"></p>
+<section class="reviews">
+ <article class="review reveal r-flip"><div class="stars">★★★★★</div><p>«Кіт панічно боявся ветеринарів. Тут його оглянули в окремому тихому кабінеті — уперше без крику й подряпин.»</p><b>Оксана<span>власниця кота Мурчика</span></b></article>
+ <article class="review reveal r-left" style="--d:.1s"><div class="stars">★★★★★</div><p>«Аналізи зробили за пів години, ціну назвали до лікування й вона не змінилася. Собака одужала за тиждень.»</p><b>Наталія<span>власниця лабрадора Річі</span></b></article>
+ <article class="review reveal r-top" style="--d:.2s"><div class="stars">★★★★★</div><p>«Стерилізували кішку, ввечері надіслали фото зі стаціонару. Наступного дня сама їла й муркотіла.»</p><b>Вікторія<span>власниця кішки Луни</span></b></article>
+</section>
+
+<h2 id="schedule" class="reveal r-left">Графік <em>запису</em></h2>
+<p class="lead">Оберіть день і годину: зелені місця вільні, закреслені — зайняті, неділя — вихідний. Це демо-графік, реальний підключимо до календаря клініки.</p>
+<section class="sched reveal r-zoom" aria-label="Графік запису">
+ <div class="sched-head"><h3>Вільні місця</h3>
+  <div class="sched-views" role="tablist">
+   <button data-view="month" class="on">Місяць</button>
+   <button data-view="week">Тиждень</button>
+   <button data-view="day">День · години</button>
+  </div>
+ </div>
+ <div class="sched-nav"><button id="sched-prev" aria-label="Назад">‹</button><b id="sched-title"></b><button id="sched-next" aria-label="Вперед">›</button></div>
+ <div id="sched-body"></div>
+ <div class="legend">
+  <span><i style="background:#22c55e"></i>вільно</span>
+  <span><i style="background:#b6c8c5"></i>зайнято / вихідний</span>
+  <span><i style="background:var(--teal)"></i>ваш вибір</span>
+ </div>
+ <div class="sched-picked" id="sched-picked">Спочатку оберіть день, потім вільну годину 👇</div>
+</section>
+
+<h2 id="book" class="reveal r-right">Записатися <em>онлайн</em></h2>
+<p class="lead">Залиште заявку — передзвонимо, підтвердимо час і підкажемо, як підготувати тварину до візиту.</p>
+<section class="book reveal r-zoom" id="contacts">
+ <div>
+  <div class="logo">V</div>
+  <h3>Vetis · Львів</h3>
+  <p>Ветеринарна клініка для котів і собак.<br>Демо-концепт сайту: контакти й адреса — приклади, замінимо на реальні.</p>
+  <div class="contacts">
+   <span>📍 Львів, вул. Зелена, 12 <small>(демо-адреса)</small></span>
+   <span>📞 <a href="tel:+380670000000">+380 67 000 00 00</a></span>
+   <span>🕘 Пн–Сб 09:00–21:00 · неділя — вихідний</span>
+   <span>✉️ <a href="mailto:hello@vetis.example">hello@vetis.example</a></span>
+  </div>
+  <div class="cta">
+   <a class="btn coral" href="tel:+380670000000">📞 Зателефонувати</a>
+   <a class="btn ghost" href="#schedule">Обрати годину</a>
+  </div>
+ </div>
+ <form id="bookform">
+  <div class="row">
+   <input required placeholder="Ваше ім'я" autocomplete="name">
+   <input required type="tel" placeholder="Телефон" autocomplete="tel">
+  </div>
+  <div class="row">
+   <input placeholder="Тварина: вид, порода, вік">
+   <select>
+    <option>Первинний огляд — 450 ₴</option>
+    <option>Вакцинація собаки — 850 ₴</option>
+    <option>Вакцинація кота — 780 ₴</option>
+    <option>Аналізи / УЗД / рентген</option>
+    <option>Хірургія / стерилізація</option>
+    <option>Стоматологія</option>
+    <option>Чіпування і паспорт</option>
+    <option>Інше — потрібна консультація</option>
+   </select>
+  </div>
+  <div class="row">
+   <input type="date" aria-label="Дата візиту">
+   <input type="time" value="12:00" aria-label="Час візиту">
+  </div>
+  <textarea rows="2" placeholder="Що турбує? Симптоми, коли почалося (необов'язково)"></textarea>
+  <button class="btn coral" type="submit">Надіслати заявку на запис</button>
+ </form>
+</section>
+</main>
+
+<footer>
+ <div><b>Vetis</b> · ветеринарна клініка · Львів, вул. Зелена, 12 (демо) · +380 67 000 00 00</div>
+ <div>Демо-концепт сайту під ключ — <b>$373</b> · фото — приклади з Pexels</div>
+</footer>
+<a class="call-fab" href="tel:+380670000000">📞 Дзвонити</a>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* галерея: плитки розлітаються */
+document.querySelectorAll('.gallery .shot').forEach((s,i)=>{
+ s.classList.add('reveal','r-zoom');s.style.setProperty('--d',(i%4*.12)+'s');
+ for(let k=0;k<4;k++){const t=document.createElement('span');t.className='tile t'+k;t.style.setProperty('--td',(k*.13)+'s');s.appendChild(t)}
+ io.observe(s);
+});
+/* 3D-нахил карток і фото за курсором */
+if(matchMedia('(pointer:fine)').matches){
+ document.querySelectorAll('.tilt,.card').forEach(el=>{
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   el.style.transform=`perspective(900px) rotateY(${x*13}deg) rotateX(${-y*11}deg) translateY(-4px)`});
+  el.addEventListener('pointerleave',()=>el.style.transform='');
+ });
+}
+/* лічильники */
+document.querySelectorAll('[data-count]').forEach(el=>{
+ const target=+el.dataset.count;let cur=0;
+ const iv=setInterval(()=>{cur+=Math.ceil(target/38);if(cur>=target){cur=target;clearInterval(iv)}
+  el.textContent=cur.toLocaleString('uk-UA')},34);
+});
+/* категорії: перехід до блоку, повний список лишається нижче */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.catblock').forEach(c=>c.classList.remove('hl'));
+ const t=document.getElementById(b.dataset.t);
+ if(t){t.classList.add('hl');t.scrollIntoView({behavior:'smooth',block:'start'})}
+});
+/* форма запису */
+document.getElementById('bookform').addEventListener('submit',e=>{
+ e.preventDefault();
+ e.target.innerHTML='<h3 style="font-size:26px">Дякуємо! 🐾</h3><p style="color:#d9fff9;line-height:1.65">Заявку отримано. Ми зателефонуємо для підтвердження часу й підкажемо, як підготувати тварину до візиту.</p>';
+});
+/* вакцинація: вкладки схем */
+const VAX={
+ puppy:[['6–8 тижнів','Перша комплексна вакцина','після огляду й обробки від глистів'],
+        ['10–12 тижнів','Друга комплексна + сказ','ревакцинація, відмітка у паспорті'],
+        ['14–16 тижнів','Третя комплексна','завершення базового курсу цуценяти'],
+        ['12 місяців','Щорічна ревакцинація','комплексна + сказ, далі — щороку']],
+ kitten:[['8–9 тижнів','Перша комплексна вакцина','після огляду й обробки від глистів'],
+         ['12 тижнів','Друга комплексна + сказ','ревакцинація, відмітка у паспорті'],
+         ['6 місяців','Контрольний огляд','вага, зуби, план стерилізації'],
+         ['12 місяців','Щорічна ревакцинація','комплексна + сказ, далі — щороку']],
+ adult:[['Щороку','Комплексна вакцина + сказ','за 2 тижні до дати минулого щеплення'],
+        ['Кожні 3 місяці','Обробка від глистів','препарат підбираємо за вагою'],
+        ['Щомісяця в сезон','Захист від бліх і кліщів','краплі або таблетка — як зручніше'],
+        ['Щороку','Профілактичний огляд + аналізи','особливо після 7 років життя']]
+};
+const vaxBody=document.getElementById('vax-body');
+function renderVax(key){
+ vaxBody.innerHTML=VAX[key].map(r=>`<div class="tl"><time>${r[0]}</time><i></i><div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('');
+}
+document.querySelectorAll('.vax-tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.vax-tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ renderVax(b.dataset.vax);
+});
+renderVax('puppy');
+/* паралакс фону: миша + скрол, шари рухаються з різною швидкістю */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let tx=0,ty=0,x=0,y=0,sp=0,tsp=0,raf=0;
+ const root=document.documentElement;
+ const upd=()=>{const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  tsp=Math.min(1,Math.max(0,scrollY/max));kick()};
+ const tick=()=>{x+=(tx-x)*.06;y+=(ty-y)*.06;sp+=(tsp-sp)*.08;
+  root.style.setProperty('--px',x.toFixed(4));
+  root.style.setProperty('--py',y.toFixed(4));
+  root.style.setProperty('--sp',sp.toFixed(4));
+  if(Math.abs(tx-x)>.001||Math.abs(ty-y)>.001||Math.abs(tsp-sp)>.001)raf=requestAnimationFrame(tick);else raf=0};
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+ addEventListener('scroll',upd,{passive:true});
+ addEventListener('resize',upd,{passive:true});
+ if(matchMedia('(pointer:fine)').matches)
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;kick()},{passive:true});
+ upd();
+})();
+/* графік запису: місяць / тиждень / день по годинах */
+(()=>{const body=document.getElementById('sched-body');if(!body)return;
+ const title=document.getElementById('sched-title'),picked=document.getElementById('sched-picked');
+ const today=new Date();today.setHours(0,0,0,0);
+ let view='month',cursor=new Date(today),selected=new Date(today),chosenTime='';
+ selected.setDate(selected.getDate()+1);
+ if(selected.getDay()===0)selected.setDate(selected.getDate()+1);
+ const hours=[9,10,11,12,13,14,15,16,17,18,19,20];
+ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const fmt=d=>d.toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long'});
+ const isBusy=(d,h)=>{const seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate()*7+h*13;return seed%5===0||seed%7===0};
+ const freeCount=d=>d.getDay()===0?0:hours.filter(h=>!isBusy(d,h)).length;
+ function render(){
+  document.querySelectorAll('.sched-views button').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
+  if(view==='month'){
+   title.textContent=cursor.toLocaleDateString('uk-UA',{month:'long',year:'numeric'});
+   const first=new Date(cursor.getFullYear(),cursor.getMonth(),1),start=new Date(first);
+   start.setDate(1-((first.getDay()+6)%7));
+   let h='<div class="cal">'+['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].map(x=>`<div class="dow">${x}</div>`).join('');
+   for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);
+    const off=d.getMonth()!==cursor.getMonth(),past=d<today,fc=freeCount(d);
+    const label=past?'минув':d.getDay()===0?'вихідний':fc?'вільно<br>'+fc+' год':'зайнято';
+    h+=`<button data-day="${iso(d)}" ${past||fc===0?'disabled':''} class="${iso(d)===iso(selected)?'sel':''}" style="${off?'opacity:.45':''}"><b>${d.getDate()}</b><small>${label}</small></button>`}
+   body.innerHTML=h+'</div>';
+  }else if(view==='week'){
+   const mon=new Date(cursor);mon.setDate(cursor.getDate()-((cursor.getDay()+6)%7));
+   const sun=new Date(mon);sun.setDate(mon.getDate()+6);
+   title.textContent=mon.toLocaleDateString('uk-UA',{day:'numeric',month:'short'})+' — '+sun.toLocaleDateString('uk-UA',{day:'numeric',month:'short'});
+   let h='<div class="week">';
+   for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const fc=freeCount(d);
+    const label=d<today?'день минув':d.getDay()===0?'вихідний':fc?'вільно '+fc+' год':'все зайнято';
+    h+=`<article data-day="${iso(d)}" class="${iso(d)===iso(selected)?'sel':''}"><b>${d.toLocaleDateString('uk-UA',{weekday:'short'})}</b><div class="dnum">${d.getDate()}</div><small class="${fc&&d>=today?'freehours':'closed'}">${label}</small></article>`}
+   body.innerHTML=h+'</div><p class="lead" style="margin:13px 0 0">Натисніть день — відкриються години прийому.</p>';
+  }else{
+   title.textContent=fmt(selected);
+   if(selected.getDay()===0){
+    body.innerHTML='<div class="sched-picked" style="margin:0">Неділя — вихідний. Невідкладна допомога — за телефоном 📞</div>';
+   }else{
+    body.innerHTML='<div class="slots">'+hours.map(h=>{
+     const busy=isBusy(selected,h),t=String(h).padStart(2,'0')+':00';
+     return `<button data-time="${t}" ${busy?'disabled':''} class="${chosenTime===t?'sel':''}">${t}<small>${busy?'зайнято':'вільно'}</small></button>`}).join('')+'</div>';
+   }
+  }
+  body.querySelectorAll('[data-day]').forEach(el=>el.onclick=()=>{
+   const d=new Date(el.dataset.day+'T12:00');
+   if(d>=today&&freeCount(d)){selected=d;cursor=new Date(d);chosenTime='';view='day';render()}
+  });
+  body.querySelectorAll('[data-time]').forEach(el=>el.onclick=()=>{
+   chosenTime=el.dataset.time;render();
+   picked.innerHTML=`✅ Обрано: <b>${fmt(selected)} о ${chosenTime}</b>. Тепер заповніть ім'я і телефон у формі нижче.`;
+   const di=document.querySelector('#bookform input[type=date]'),ti=document.querySelector('#bookform input[type=time]');
+   if(di)di.value=iso(selected);if(ti)ti.value=chosenTime;
+  });
+ }
+ document.querySelectorAll('.sched-views button').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
+ document.getElementById('sched-prev').onclick=()=>{
+  if(view==='month')cursor.setMonth(cursor.getMonth()-1);
+  else if(view==='week')cursor.setDate(cursor.getDate()-7);
+  else{selected.setDate(selected.getDate()-1);cursor=new Date(selected)}
+  render()};
+ document.getElementById('sched-next').onclick=()=>{
+  if(view==='month')cursor.setMonth(cursor.getMonth()+1);
+  else if(view==='week')cursor.setDate(cursor.getDate()+7);
+  else{selected.setDate(selected.getDate()+1);cursor=new Date(selected)}
+  render()};
+ render();
+})();
+</script>
+</body></html>

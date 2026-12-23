@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="uk">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMILE UP — стоматологія в Києві | Демо-сайт</title>
+<meta name="description" content="SMILE UP — преміальна стоматологія в Києві: лікування, імплантація, ортодонтія, відбілювання. Онлайн-запис і графік вільних годин. Демо-версія сайту.">
+<style>
+:root{
+  --ink:#06332c; --ink2:#3d5f59; --mint:#12b795; --mint2:#0a8f78; --mint-soft:#dff7ef;
+  --mint-pale:#f2fbf8; --line:#d7eee6; --white:#fff; --gold:#e9c46a; --red:#e0655f;
+  --shadow:0 18px 45px rgba(6,71,60,.13); --shadow-sm:0 8px 24px rgba(6,71,60,.09);
+  --r:22px; --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--mint-pale);line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:default;opacity:1}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px;position:relative;z-index:2}
+
+/* ---------- Живий фон із глибиною: шари, паралакс, бульбашки, сітка крапок ---------- */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(900px 600px at 85% -10%,#c9f3e6 0%,transparent 60%),
+    radial-gradient(800px 560px at -10% 30%,#e4f8f1 0%,transparent 55%),
+    radial-gradient(700px 700px at 55% 115%,#d2f1e8 0%,transparent 60%),
+    linear-gradient(180deg,#ffffff 0%,#f2fbf8 45%,#eaf8f3 100%)}
+.bg .dots{position:absolute;inset:-40px;background-image:radial-gradient(rgba(10,143,120,.16) 1.4px,transparent 1.5px);background-size:30px 30px;animation:drift 46s linear infinite;opacity:.55}
+@keyframes drift{to{transform:translate(30px,60px)}}
+.orb{position:absolute;border-radius:50%;filter:blur(46px);opacity:.65;will-change:transform}
+.orb.a{width:480px;height:480px;left:-140px;top:-120px;background:radial-gradient(circle at 35% 35%,#9fe8d3,#3ec9a7)}
+.orb.b{width:380px;height:380px;right:-110px;top:22%;background:radial-gradient(circle at 35% 35%,#d9f7ec,#7fdcC4)}
+.orb.c{width:300px;height:300px;left:38%;bottom:-140px;background:radial-gradient(circle at 35% 35%,#fff3cf,#f2dd9a);opacity:.45}
+.bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(160,235,214,.35) 55%,rgba(18,183,149,.18));border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 0 18px rgba(255,255,255,.6),0 10px 24px rgba(10,143,120,.12);animation:rise linear infinite;will-change:transform,opacity}
+@keyframes rise{0%{transform:translateY(110vh) translateX(0) scale(.8);opacity:0}8%{opacity:.85}50%{transform:translateY(45vh) translateX(26px) scale(1)}92%{opacity:.7}100%{transform:translateY(-12vh) translateX(-18px) scale(1.05);opacity:0}}
+.sheen{position:absolute;inset:-30%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%);animation:sheen 11s ease-in-out infinite}
+@keyframes sheen{0%,55%{transform:translateX(-55%)}85%,100%{transform:translateX(55%)}}
+
+/* ---------- Шапка (НЕ липка) ---------- */
+header{position:relative;z-index:3;padding:18px 0 6px}
+.topbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:13px;margin-right:auto}
+.monogram{width:56px;height:56px;flex:0 0 56px;border-radius:18px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:21px;letter-spacing:.5px;
+  background:linear-gradient(140deg,#17c9a4,#07856e 70%);box-shadow:0 12px 26px rgba(10,143,120,.35),inset 0 1px 0 rgba(255,255,255,.55);
+  position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+.monogram::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:logoSheen 4.5s ease-in-out infinite}
+@keyframes logoSheen{0%,60%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+.logo:hover .monogram{transform:rotate(-6deg) scale(1.06)}
+.logo b{font-size:24px;letter-spacing:2.5px;display:block;line-height:1}
+.logo b span{color:var(--mint2)}
+.logo small{color:var(--ink2);font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{padding:9px 13px;border-radius:999px;font-weight:600;font-size:15px;color:var(--ink2);transition:.25s}
+.nav a:hover{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.btn{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;padding:13px 24px;font-weight:800;font-size:15.5px;
+  background:linear-gradient(140deg,#17c9a4,#07856e);color:#fff;box-shadow:0 12px 28px rgba(10,143,120,.35);transition:.25s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(10,143,120,.42)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--mint);color:var(--mint2)}
+
+/* ---------- Hero ---------- */
+.hero{padding:44px 0 30px;display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:700;color:var(--mint2);box-shadow:var(--shadow-sm)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(18,183,149,.5)}70%{box-shadow:0 0 0 9px rgba(18,183,149,0)}100%{box-shadow:0 0 0 0 rgba(18,183,149,0)}}
+h1{font-size:clamp(38px,5.4vw,62px);line-height:1.06;letter-spacing:-1px;margin:18px 0 16px}
+h1 .grad{background:linear-gradient(95deg,#0a8f78,#17c9a4 55%,#57d9b8);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:gradMove 5s ease-in-out infinite alternate}
+@keyframes gradMove{to{background-position:100% 0}}
+.hero p.lead{font-size:18px;color:var(--ink2);max-width:540px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 22px}
+.hero-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:560px}
+.point{background:rgba(255,255,255,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow-sm);transition:.3s}
+.point:hover{transform:translateY(-4px) rotate(-.6deg);border-color:var(--mint)}
+.point b{display:block;font-size:15px}
+.point span{font-size:13px;color:var(--ink2)}
+.hero-photo{position:relative;perspective:900px}
+.photo-card{border-radius:30px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff;transform:rotate(1.6deg);transition:transform .5s cubic-bezier(.2,1.2,.3,1)}
+.photo-card img{width:100%;height:480px;object-fit:cover}
+.hero-photo:hover .photo-card{transform:rotate(0) scale(1.015)}
+.float-chip{position:absolute;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:11px 16px;box-shadow:var(--shadow);font-weight:800;font-size:14.5px;z-index:2}
+.float-chip small{display:block;font-weight:600;color:var(--ink2);font-size:12.5px}
+.chip1{left:-18px;top:34px;animation:floaty 4.6s ease-in-out infinite}
+.chip2{right:-12px;bottom:44px;animation:floaty 5.4s ease-in-out infinite reverse}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.stars{color:#f0b93e;letter-spacing:2px}
+figcaption,.photo-note{font-size:12.5px;color:var(--ink2);margin-top:9px;text-align:center}
+
+/* ---------- Статистика ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+.stat{background:linear-gradient(160deg,#fff,#eefaf5);border:1px solid var(--line);border-radius:var(--r);padding:20px;text-align:center;box-shadow:var(--shadow-sm);transition:.3s}
+.stat:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.stat b{font-size:34px;color:var(--mint2);display:block;line-height:1.1}
+.stat span{color:var(--ink2);font-size:14px}
+
+/* ---------- Секції / reveal-анімації (різні) ---------- */
+section.block{padding:52px 0 6px}
+.kicker{color:var(--mint2);font-weight:900;letter-spacing:2.4px;text-transform:uppercase;font-size:12.5px}
+h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.6px;line-height:1.12;margin:8px 0 10px}
+.sub{color:var(--ink2);max-width:680px;font-size:16.5px}
+.reveal{opacity:0;transition:opacity .8s ease,transform .8s cubic-bezier(.2,1,.3,1),filter .8s ease;transition-delay:var(--d,0s)}
+.r-left{transform:translateX(-46px)} .r-right{transform:translateX(46px)}
+.r-bottom{transform:translateY(42px)} .r-zoom{transform:scale(.92)}
+.r-blur{filter:blur(9px);transform:translateY(24px)} .r-flip{transform:perspective(800px) rotateX(14deg) translateY(30px)}
+.reveal.in{opacity:1;transform:none;filter:none}
+
+/* ---------- Категорії зверху (НЕ липкі) ---------- */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:26px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 14px;text-align:left;box-shadow:var(--shadow-sm);transition:.3s;position:relative;overflow:hidden}
+.cat::before{content:"";position:absolute;inset:auto -30% -55% -30%;height:70%;background:radial-gradient(closest-side,var(--mint-soft),transparent);opacity:0;transition:.35s}
+.cat:hover{transform:translateY(-5px);border-color:var(--mint);box-shadow:var(--shadow)}
+.cat:hover::before{opacity:1}
+.cat .ico{font-size:27px;display:block;margin-bottom:8px;transition:.35s}
+.cat:hover .ico{transform:scale(1.18) rotate(-7deg)}
+.cat b{display:block;font-size:15.5px;line-height:1.25;position:relative}
+.cat span{font-size:13px;color:var(--ink2);position:relative}
+
+/* ---------- Послуги ---------- */
+.catblock{margin-top:34px;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--shadow-sm)}
+.cathead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.cathead .num{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(140deg,#17c9a4,#07856e);box-shadow:0 8px 18px rgba(10,143,120,.3)}
+.cathead h3{font-size:24px;margin-right:auto}
+.cathead .from{font-weight:800;color:var(--mint2);background:var(--mint-soft);padding:6px 14px;border-radius:999px;font-size:14px}
+.catdesc{color:var(--ink2);font-size:15px;margin-bottom:16px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;transition:.3s;position:relative;overflow:hidden}
+.svc::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(180,242,222,.55),transparent);transform:skewX(-18deg);transition:left .6s ease}
+.svc:hover{transform:translateY(-4px);border-color:var(--mint);box-shadow:var(--shadow)}
+.svc:hover::after{left:130%}
+.svc h4{font-size:16.5px;margin-bottom:5px}
+.svc p{font-size:13.5px;color:var(--ink2);min-height:40px}
+.svc .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
+.price{font-weight:900;font-size:18px;color:var(--mint2);white-space:nowrap}
+.price small{font-size:12px;color:var(--ink2);font-weight:700}
+.book-mini{border:1px solid var(--mint);background:var(--mint-pale);color:var(--mint2);font-weight:800;font-size:13.5px;border-radius:999px;padding:8px 15px;transition:.25s;white-space:nowrap}
+.book-mini:hover{background:var(--mint);color:#fff;transform:scale(1.05)}
+.demo-note{margin-top:18px;background:#fff8e6;border:1px dashed #e6cf8a;color:#7a5c12;border-radius:16px;padding:13px 17px;font-size:14px}
+
+/* ---------- Лікарі ---------- */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-sm);transition:.35s}
+.doc:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:var(--mint)}
+.doc .ph{height:230px;overflow:hidden}
+.doc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.doc:hover .ph img{transform:scale(1.08)}
+.doc .body{padding:17px}
+.doc h3{font-size:18px}
+.doc .role{color:var(--mint2);font-weight:800;font-size:13.5px}
+.doc p{font-size:13.5px;color:var(--ink2);margin-top:7px}
+.doc .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.tag{font-size:12px;font-weight:700;background:var(--mint-soft);color:var(--mint2);border-radius:999px;padding:4px 10px}
+
+/* ---------- Графік запису ---------- */
+.sched{margin-top:28px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:var(--shadow)}
+.sched-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.sched-top h3{font-size:23px;margin-right:auto}
+.tabs{display:flex;background:var(--mint-soft);border-radius:999px;padding:4px;gap:2px}
+.tabs button{border:0;background:transparent;padding:9px 20px;border-radius:999px;font-weight:800;color:var(--ink2);transition:.25s}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+.month-nav{display:flex;align-items:center;gap:10px;font-weight:800}
+.month-nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:17px;transition:.25s}
+.month-nav button:hover{border-color:var(--mint);color:var(--mint2);transform:scale(1.08)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2);margin-bottom:14px}
+.legend i{width:13px;height:13px;border-radius:4px;display:inline-block;vertical-align:-2px;margin-right:6px}
+.lg-free{background:#c9f3e4;border:1px solid var(--mint)} .lg-busy{background:#f6d9d6;border:1px solid var(--red)} .lg-off{background:#e8eeec;border:1px solid #c4d2ce}
+.cal-head,.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.cal-head div{text-align:center;font-weight:800;color:var(--ink2);font-size:13px;padding:4px 0;text-transform:uppercase;letter-spacing:1px}
+.day{border:1px solid var(--line);background:#fff;border-radius:15px;padding:10px 8px;min-height:86px;text-align:left;display:flex;flex-direction:column;gap:3px;transition:.25s;overflow:hidden}
+.day .dnum{font-weight:900;font-size:17px;line-height:1.1}
+.day .dstate{font-size:12px;font-weight:700;line-height:1.3;word-break:break-word}
+.day.free{background:linear-gradient(165deg,#fff,#e6faf2)}
+.day.free .dstate{color:var(--mint2)}
+.day.free:hover{transform:translateY(-3px);border-color:var(--mint);box-shadow:var(--shadow-sm)}
+.day.busy{background:#fdf1f0}.day.busy .dstate{color:var(--red)}
+.day.off{background:#eef2f1;color:#8aa39c}.day.off .dstate{color:#8aa39c}
+.day.empty{border:0;background:transparent;min-height:0}
+.day.sel{outline:3px solid var(--mint);outline-offset:-1px}
+.day.today .dnum{color:var(--mint2)}
+.day.today .dnum::after{content:" • сьогодні";font-size:11px;font-weight:800}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.wday{border:1px solid var(--line);border-radius:16px;padding:12px 9px;background:#fff;text-align:center;transition:.25s;min-width:0}
+.wday.free{background:linear-gradient(180deg,#fff,#e6faf2)} .wday.free:hover{transform:translateY(-3px);border-color:var(--mint)}
+.wday.off{background:#eef2f1;color:#8aa39c}.wday.busy{background:#fdf1f0}
+.wday.sel{outline:3px solid var(--mint);outline-offset:-1px}
+.wday .wd{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--ink2)}
+.wday .wn{display:block;font-size:22px;font-weight:900;line-height:1.15}
+.wday .ws{display:block;font-size:12px;font-weight:700;line-height:1.35;word-break:break-word}
+.wday.free .ws{color:var(--mint2)} .wday.busy .ws{color:var(--red)}
+.hours{margin-top:20px;border-top:1px dashed var(--line);padding-top:18px}
+.hours h4{font-size:18px;margin-bottom:12px}
+.hours-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.hour{border-radius:13px;padding:12px 6px;text-align:center;font-weight:800;font-size:15px;border:1px solid var(--line);background:#fff;transition:.22s;line-height:1.3}
+.hour small{display:block;font-size:11.5px;font-weight:700}
+.hour.free{background:linear-gradient(165deg,#fff,#e2f9ef);color:var(--mint2);border-color:#a9e6d2}
+.hour.free:hover{transform:translateY(-3px) scale(1.03);box-shadow:var(--shadow-sm)}
+.hour.busy{background:#fdf1f0;color:#c08a86;text-decoration:line-through;cursor:not-allowed}
+.hour.sel{background:linear-gradient(140deg,#17c9a4,#07856e);color:#fff;border-color:transparent;transform:scale(1.04)}
+.sched-note{font-size:13.5px;color:var(--ink2);margin-top:14px}
+
+/* ---------- Відгуки / галерея ---------- */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.review{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow-sm);transition:.35s;position:relative}
+.review:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:var(--shadow)}
+.review .q{font-size:44px;line-height:.6;color:var(--mint);font-weight:900;display:block;margin-bottom:12px}
+.review p{color:var(--ink2);font-size:15px}
+.review .who{display:flex;align-items:center;gap:11px;margin-top:16px}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;background:linear-gradient(140deg,#17c9a4,#07856e)}
+.review .who b{display:block;font-size:15px;line-height:1.2}
+.review .who span{font-size:12.5px;color:var(--ink2)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.gallery figure{border-radius:22px;overflow:hidden;position:relative;box-shadow:var(--shadow-sm);border:4px solid #fff}
+.gallery img{height:240px;width:100%;object-fit:cover;transition:transform .6s ease}
+.gallery figure:hover img{transform:scale(1.09) rotate(.6deg)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:26px 14px 10px;text-align:left;color:#fff;font-size:12.5px;background:linear-gradient(transparent,rgba(4,43,36,.72))}
+
+/* ---------- Запис + контакти ---------- */
+.book-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:28px;align-items:start}
+.book{background:linear-gradient(160deg,#07473c,#0a8f78);color:#fff;border-radius:28px;padding:30px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.book::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-130px;top:-150px;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%);animation:floaty 7s ease-in-out infinite}
+.book h3{font-size:26px;margin-bottom:6px;position:relative}
+.book p{color:#cdeee3;font-size:15px;position:relative}
+.book form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;position:relative}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:800;letter-spacing:.4px;color:#dff7ef}
+.field input,.field select,.field textarea{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.13);color:#fff;border-radius:14px;padding:13px 15px;font:inherit;font-size:15px;outline:none;transition:.25s;width:100%}
+.field select option{color:var(--ink)}
+.field input::placeholder,.field textarea::placeholder{color:#a9d8cb}
+.field input:focus,.field select:focus,.field textarea:focus{background:rgba(255,255,255,.22);border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.book .btn{background:#fff;color:var(--mint2);justify-content:center;grid-column:1/-1;font-size:16.5px;padding:16px}
+.book .btn:hover{box-shadow:0 16px 32px rgba(0,0,0,.25)}
+.form-msg{grid-column:1/-1;font-size:14.5px;font-weight:700;display:none;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:13px 16px}
+.contacts{display:grid;gap:13px}
+.contact-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 22px;box-shadow:var(--shadow-sm);display:flex;gap:16px;align-items:flex-start;transition:.3s}
+.contact-card:hover{transform:translateX(6px);border-color:var(--mint)}
+.contact-card .ico{font-size:25px;width:52px;height:52px;flex:0 0 52px;border-radius:16px;background:var(--mint-soft);display:grid;place-items:center}
+.contact-card b{display:block;font-size:16.5px}
+.contact-card span{color:var(--ink2);font-size:14.5px}
+.contact-card a{color:var(--mint2);font-weight:800}
+
+footer{margin-top:64px;padding:34px 0 110px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px;position:relative;z-index:2}
+.foot{display:flex;gap:22px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.marquee{overflow:hidden;margin:44px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;background:rgba(255,255,255,.6)}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:marq 26s linear infinite;font-weight:900;letter-spacing:2px;color:var(--mint2);font-size:14px;text-transform:uppercase;white-space:nowrap}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- Плаваюча кнопка дзвінка ---------- */
+.call-fab{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px;background:linear-gradient(140deg,#17c9a4,#07856e);color:#fff;font-weight:900;border-radius:999px;padding:15px 22px;box-shadow:0 16px 36px rgba(10,143,120,.45);transition:.25s}
+.call-fab:hover{transform:translateY(-3px) scale(1.03)}
+.call-fab .ring{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);animation:ring 2.2s ease-in-out infinite}
+@keyframes ring{0%,100%{transform:rotate(0)}8%{transform:rotate(16deg)}16%{transform:rotate(-13deg)}24%{transform:rotate(9deg)}32%{transform:rotate(0)}}
+
+/* ---------- Адаптив ---------- */
+@media(max-width:1020px){
+  .cats{grid-template-columns:repeat(3,1fr)} .team{grid-template-columns:repeat(2,1fr)}
+  .svc-grid{grid-template-columns:repeat(2,1fr)} .reviews{grid-template-columns:1fr 1fr}
+  .hours-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:26px}
+  .photo-card img{height:340px} .chip1{left:8px} .chip2{right:8px}
+  .stats{grid-template-columns:repeat(2,1fr)} .book-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr} .nav{display:none}
+  .week{grid-template-columns:repeat(7,minmax(86px,1fr));overflow-x:auto;padding-bottom:8px}
+}
+@media(max-width:560px){
+  .wrap{padding:0 14px}
+  .cats{grid-template-columns:repeat(2,1fr)} .svc-grid{grid-template-columns:1fr}
+  .team,.reviews,.gallery{grid-template-columns:1fr}
+  .hero-points{grid-template-columns:1fr 1fr 1fr;gap:8px}.point{padding:10px}.point b{font-size:13px}.point span{font-size:11.5px}
+  .catblock,.sched,.book{padding:19px}
+  .cal-head,.cal{gap:5px}.day{min-height:74px;padding:8px 5px;border-radius:12px}
+  .day .dnum{font-size:15px}.day .dstate{font-size:10.5px}
+  .day.today .dnum::after{content:" •";font-size:14px}
+  .hours-grid{grid-template-columns:repeat(3,1fr)}
+  .book form{grid-template-columns:1fr}
+  .call-fab{right:14px;bottom:14px;padding:13px 18px}
+  .logo b{font-size:20px}.monogram{width:48px;height:48px;flex-basis:48px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="dots"></div>
+  <div class="orb a" data-depth="26"></div>
+  <div class="orb b" data-depth="-34"></div>
+  <div class="orb c" data-depth="18"></div>
+  <div class="sheen"></div>
+  <div id="bubbles"></div>
+</div>
+
+<header>
+  <div class="wrap topbar">
+    <a class="logo" href="#top" aria-label="SMILE UP — на головну">
+      <span class="monogram">SU</span>
+      <span><b>SMILE <span>UP</span></b><small>Стоматологія · Київ</small></span>
+    </a>
+    <nav class="nav" aria-label="Основне меню">
+      <a href="#services">Послуги</a><a href="#team">Лікарі</a><a href="#schedule">Графік</a>
+      <a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a>
+    </nav>
+    <a class="btn" href="#book">Записатися</a>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="badge reveal r-left in"><i></i> Приймаємо нових пацієнтів · Київ, центр</span>
+      <h1 class="reveal r-left" style="--d:.08s">Посмішка, яка<br>піднімає <span class="grad">настрій</span><br>і впевненість</h1>
+      <p class="lead reveal r-bottom" style="--d:.16s">SMILE UP — стоматологія без болю і страху: лікування під мікроскопом, імплантація, брекети та елайнери, делікатне відбілювання. Чесний план і ціна — до початку лікування.</p>
+      <div class="hero-cta reveal r-bottom" style="--d:.24s">
+        <a class="btn" href="#schedule">📅 Обрати вільну годину</a>
+        <a class="btn ghost" href="#services">Послуги та ціни</a>
+      </div>
+      <div class="hero-points reveal r-zoom" style="--d:.32s">
+        <div class="point"><b>Без болю</b><span>комп’ютерна анестезія</span></div>
+        <div class="point"><b>Гарантія</b><span>до 5 років на роботи</span></div>
+        <div class="point"><b>Оплата частинами</b><span>без переплат</span></div>
+      </div>
+    </div>
+    <div class="hero-photo reveal r-right" style="--d:.15s">
+      <div class="float-chip chip1"><span class="stars">★★★★★</span> 4,9<small>рейтинг пацієнтів (демо)</small></div>
+      <figure class="photo-card">
+        <img src="https://images.pexels.com/photos/3845625/pexels-photo-3845625.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Стоматологічний кабінет — фото-приклад" loading="eager" onerror="this.style.display='none'">
+      </figure>
+      <div class="float-chip chip2">🦷 Перша консультація<small>огляд + план лікування</small></div>
+      <figcaption>Фото-приклад із Pexels для демо-версії — замінимо на реальні фото клініки.</figcaption>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat reveal r-bottom"><b data-count="12">0</b><span>років практики</span></div>
+    <div class="stat reveal r-bottom" style="--d:.08s"><b data-count="8500" data-suffix="+">0</b><span>здорових посмішок</span></div>
+    <div class="stat reveal r-bottom" style="--d:.16s"><b data-count="6">0</b><span>напрямів лікування</span></div>
+    <div class="stat reveal r-bottom" style="--d:.24s"><b data-count="98" data-suffix="%">0</b><span>пацієнтів радять нас</span></div>
+  </div>
+
+  <!-- КАТЕГОРІЇ (не липкі) -->
+  <section class="block" id="services">
+    <p class="kicker reveal r-left">Послуги та ціни</p>
+    <h2 class="reveal r-left" style="--d:.06s">Оберіть напрям —<br>нижче повний список</h2>
+    <p class="sub reveal r-bottom" style="--d:.12s">Шість напрямів, прозорі ціни «від» і жодних сюрпризів у кріслі: точну вартість лікар назве після огляду та знімка.</p>
+    <div class="cats" id="cats"></div>
+    <div id="service-list"></div>
+    <p class="demo-note">ℹ️ <b>Демо-ціни:</b> усі суми на цій сторінці — приклади для демонстрації сайту, а не реальний прайс клініки. Перед запуском замінимо на справжні ціни SMILE UP.</p>
+  </section>
+
+  <!-- ЛІКАРІ -->
+  <section class="block" id="team">
+    <p class="kicker reveal r-right">Команда</p>
+    <h2 class="reveal r-right" style="--d:.06s">Лікарі, яким довіряють посмішку</h2>
+    <p class="sub reveal r-blur" style="--d:.12s">Кожен лікар веде свій напрям і супроводжує пацієнта від першого огляду до фінального результату.</p>
+    <div class="team">
+      <article class="doc reveal r-flip">
+        <div class="ph"><img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Портрет лікаря — фото-приклад Pexels" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="body"><h3>Олена Ковальчук</h3><p class="role">Головний лікар · терапевт</p>
+        <p>Лікування карієсу і каналів під мікроскопом, естетичні реставрації. Досвід — 14 років.</p>
+        <div class="tags"><span class="tag">Мікроскоп</span><span class="tag">Ендодонтія</span></div></div>
+      </article>
+      <article class="doc reveal r-flip" style="--d:.08s">
+        <div class="ph"><img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Портрет лікаря — фото-приклад Pexels" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="body"><h3>Андрій Шевчук</h3><p class="role">Хірург-імплантолог</p>
+        <p>Імплантація «під ключ», кісткова пластика, видалення зубів мудрості. Досвід — 11 років.</p>
+        <div class="tags"><span class="tag">Імпланти</span><span class="tag">Хірургія</span></div></div>
+      </article>
+      <article class="doc reveal r-flip" style="--d:.16s">
+        <div class="ph"><img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Портрет лікаря — фото-приклад Pexels" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="body"><h3>Марія Бондар</h3><p class="role">Ортодонт</p>
+        <p>Брекети та елайнери для підлітків і дорослих, цифрове планування посмішки. Досвід — 9 років.</p>
+        <div class="tags"><span class="tag">Елайнери</span><span class="tag">Брекети</span></div></div>
+      </article>
+      <article class="doc reveal r-flip" style="--d:.24s">
+        <div class="ph"><img src="https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Портрет лікаря — фото-приклад Pexels" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="body"><h3>Дмитро Мельник</h3><p class="role">Ортопед · дитячий стоматолог</p>
+        <p>Коронки, вініри та протезування; спокійне лікування дітей у форматі гри. Досвід — 10 років.</p>
+        <div class="tags"><span class="tag">Вініри</span><span class="tag">Діти</span></div></div>
+      </article>
+    </div>
+    <p class="photo-note">Портрети — фото-приклади з Pexels для демо; імена та біографії замінимо на реальну команду.</p>
+  </section>
+
+  <!-- ГРАФІК ЗАПИСУ -->
+  <section class="block" id="schedule">
+    <p class="kicker reveal r-left">Онлайн-запис</p>
+    <h2 class="reveal r-left" style="--d:.06s">Графік вільних годин</h2>
+    <p class="sub reveal r-bottom" style="--d:.12s">Дивіться місяць або тиждень, обирайте день — нижче з’являться години: вільні та зайняті. Натисніть вільну годину, і вона підставиться у форму запису.</p>
+
+    <div class="sched reveal r-zoom" style="--d:.1s">
+      <div class="sched-top">
+        <h3 id="sched-title">Місяць</h3>
+        <div class="month-nav">
+          <button id="prev" type="button" aria-label="Попередній період">‹</button>
+          <span id="period-label"></span>
+          <button id="next" type="button" aria-label="Наступний період">›</button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Вигляд графіка">
+          <button type="button" data-view="month" class="on" role="tab">Місяць</button>
+          <button type="button" data-view="week" role="tab">Тиждень</button>
+          <button type="button" data-view="day" role="tab">День</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="lg-free"></i>Є вільні години</span>
+        <span><i class="lg-busy"></i>Все зайнято</span>
+        <span><i class="lg-off"></i>Вихідний</span>
+        <span>Пн–Пт 09:00–20:00 · Сб 10:00–16:00 · Нд — вихідний</span>
+      </div>
+      <div id="cal-zone"></div>
+      <div class="hours" id="hours-zone"></div>
+      <p class="sched-note">Демо-графік: зайнятість згенерована для прикладу. У робочій версії сюди підключимо реальний розклад клініки.</p>
+    </div>
+  </section>
+
+  <!-- ВІДГУКИ -->
+  <section class="block" id="reviews">
+    <p class="kicker reveal r-bottom">Відгуки</p>
+    <h2 class="reveal r-bottom" style="--d:.06s">Що кажуть пацієнти</h2>
+    <div class="reviews">
+      <article class="review reveal r-left"><span class="q">“</span><p class="stars">★★★★★</p>
+        <p>Ставила імплант у Андрія — боялася страшенно, а все пройшло за 40 хвилин і зовсім без болю. Через три місяці вже жую новим зубом.</p>
+        <div class="who"><span class="avatar">НК</span><span><b>Наталія К.</b><span>імплантація · приклад відгуку</span></span></div></article>
+      <article class="review reveal r-bottom" style="--d:.1s"><span class="q">“</span><p class="stars">★★★★★</p>
+        <p>Елайнери вирівняли зуби за 8 місяців, ніхто на роботі навіть не помітив. План і ціну показали одразу, доплат не було.</p>
+        <div class="who"><span class="avatar">ОВ</span><span><b>Олександр В.</b><span>ортодонтія · приклад відгуку</span></span></div></article>
+      <article class="review reveal r-right" style="--d:.2s"><span class="q">“</span><p class="stars">★★★★★</p>
+        <p>Дитина раніше плакала у стоматолога, а тут сама проситься «до лікаря грати». Лікували два зубчики — жодної сльози.</p>
+        <div class="who"><span class="avatar">ІМ</span><span><b>Ірина М.</b><span>дитяча стоматологія · приклад</span></span></div></article>
+    </div>
+  </section>
+
+  <!-- АТМОСФЕРА -->
+  <section class="block">
+    <p class="kicker reveal r-zoom">Атмосфера</p>
+    <h2 class="reveal r-zoom" style="--d:.06s">Спокійно, світло, без «лікарняного» запаху</h2>
+    <div class="gallery">
+      <figure class="reveal r-left"><img src="https://images.pexels.com/photos/3845736/pexels-photo-3845736.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Кабінет стоматології — фото-приклад Pexels" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>Кабінети · фото-приклад Pexels</figcaption></figure>
+      <figure class="reveal r-bottom" style="--d:.1s"><img src="https://images.pexels.com/photos/3762800/pexels-photo-3762800.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Щаслива посмішка — фото-приклад Pexels" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>Результат, заради якого все · фото-приклад Pexels</figcaption></figure>
+      <figure class="reveal r-right" style="--d:.2s"><img src="https://images.pexels.com/photos/3845810/pexels-photo-3845810.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Робота стоматолога — фото-приклад Pexels" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>Точна робота під збільшенням · фото-приклад Pexels</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ЗАПИС + КОНТАКТИ -->
+  <section class="block" id="book">
+    <p class="kicker reveal r-right">Запис</p>
+    <h2 class="reveal r-right" style="--d:.06s">Записатися онлайн</h2>
+    <p class="sub reveal r-blur" style="--d:.12s">Залиште заявку — адміністратор зателефонує, підтвердить годину і відповість на питання. Або просто натисніть кнопку дзвінка внизу екрана.</p>
+    <div class="book-grid">
+      <div class="book reveal r-left">
+        <h3>Заявка на прийом</h3>
+        <p>Це демо-форма: дані нікуди не надсилаються, у робочій версії підключимо Telegram або CRM клініки.</p>
+        <form id="book-form" novalidate>
+          <div class="field"><label for="f-name">Ваше ім’я *</label><input id="f-name" name="name" placeholder="Наприклад, Анна" autocomplete="name"></div>
+          <div class="field"><label for="f-phone">Телефон *</label><input id="f-phone" name="phone" type="tel" placeholder="+380 __ ___ __ __" autocomplete="tel"></div>
+          <div class="field"><label for="f-service">Послуга</label><select id="f-service" name="service"></select></div>
+          <div class="field"><label for="f-when">Бажаний день і година</label><input id="f-when" name="when" placeholder="Оберіть у графіку вище"></div>
+          <div class="field full"><label for="f-note">Коментар</label><textarea id="f-note" name="note" rows="3" placeholder="Що турбує? Наприклад: болить зуб праворуч знизу"></textarea></div>
+          <div class="form-msg" id="form-msg" role="status"></div>
+          <button class="btn" type="submit">Надіслати заявку →</button>
+        </form>
+      </div>
+      <div class="contacts" id="contacts">
+        <div class="contact-card reveal r-right"><span class="ico">📍</span><span><b>Адреса (демо)</b><span>Київ, вул. Хрещатик, 22 — 3 хв від метро «Хрещатик». Реальну адресу підставимо перед запуском.</span></span></div>
+        <div class="contact-card reveal r-right" style="--d:.08s"><span class="ico">📞</span><span><b>Телефон (демо)</b><span><a href="tel:+380440000000">+380 44 000 00 00</a> — адміністратор на зв’язку у робочі години.</span></span></div>
+        <div class="contact-card reveal r-right" style="--d:.16s"><span class="ico">🕘</span><span><b>Графік роботи</b><span>Пн–Пт 09:00–20:00 · Сб 10:00–16:00 · Нд — вихідний. Гострий біль — приймаємо поза чергою.</span></span></div>
+        <div class="contact-card reveal r-right" style="--d:.24s"><span class="ico">💬</span><span><b>Месенджери</b><span>Telegram і Viber для швидких питань — посилання додамо на реальні акаунти клініки.</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><b style="color:var(--ink)">SMILE UP</b> · стоматологія, Київ — демо-версія сайту.</span>
+    <span>Ціни, контакти, лікарі та графік — приклади. Фото: Pexels (підписано біля кожного).</span>
+    <span>Вартість розробки такого сайту: <b style="color:var(--mint2)">$437</b></span>
+  </div>
+</footer>
+
+<a class="call-fab" href="tel:+380440000000" aria-label="Зателефонувати в SMILE UP"><span class="ring">📞</span> Зателефонувати</a>
+
+<script>
+"use strict";
+/* ============ ДАНІ ПОСЛУГ (демо-ціни «від», грн) ============ */
+const CATS=[
+ {id:"therapy",ico:"🦷",name:"Терапія",desc:"Лікування карієсу, каналів і реставрації під мікроскопом — зберігаємо власний зуб максимально довго.",items:[
+  ["Консультація + огляд",450,"Огляд, фото-протокол і чесний план лікування з цінами."],
+  ["Лікування карієсу",1800,"Фотополімерна пломба з відновленням анатомії зуба."],
+  ["Лікування каналів (1 канал)",3200,"Під мікроскопом, з контролем знімком."],
+  ["Художня реставрація",2600,"Відновлення форми і кольору передніх зубів."],
+  ["Тимчасова пломба",700,"Швидка допомога при гострому болю."],
+  ["Знімок прицільний",350,"Цифрова рентген-діагностика одного зуба."]]},
+ {id:"hygiene",ico:"✨",name:"Гігієна та відбілювання",desc:"Професійне чищення і делікатне відбілювання без шкоди для емалі.",items:[
+  ["Професійна гігієна",1600,"Ультразвук + Air Flow + полірування, обидві щелепи."],
+  ["Відбілювання кабінетне",6500,"Система холодного світла, результат за один візит."],
+  ["Домашнє відбілювання",4200,"Індивідуальні капи і гель, курс 10–14 днів."],
+  ["Фторування",600,"Зміцнення емалі після чищення."],
+  ["Герметизація фісур",900,"Захист жувальних зубів від карієсу."]]},
+ {id:"implants",ico:"🔩",name:"Імплантація та протезування",desc:"Імпланти провідних систем, коронки і вініри з цифровим плануванням посмішки.",items:[
+  ["Імплант «під ключ»",28500,"Імплант + формувач + цирконієва коронка."],
+  ["Коронка цирконієва",9500,"Безметалова, природний колір і прозорість."],
+  ["Вінір керамічний",12500,"Тонка накладка для ідеальної лінії посмішки."],
+  ["Містоподібний протез (1 зуб)",8200,"Незнімне відновлення кількох зубів."],
+  ["Знімний протез",14000,"Легкий, зручний, з точним приляганням."],
+  ["Синус-ліфтинг",16000,"Нарощування кістки перед імплантацією."]]},
+ {id:"ortho",ico:"😁",name:"Ортодонтія",desc:"Рівні зуби без комплексів: брекети та прозорі елайнери для підлітків і дорослих.",items:[
+  ["Консультація ортодонта",600,"Діагностика і цифрова модель майбутньої посмішки."],
+  ["Брекети металеві (1 щелепа)",24000,"Класична система, встановлення + перші дуги."],
+  ["Брекети керамічні (1 щелепа)",32000,"Майже непомітні, під колір зубів."],
+  ["Елайнери (курс)",68000,"Прозорі капи, знімаються для їжі та гігієни."],
+  ["Ретейнер",3500,"Закріплення результату після лікування."]]},
+ {id:"surgery",ico:"🩺",name:"Хірургія",desc:"Атравматичні видалення і пластичні операції з швидким відновленням.",items:[
+  ["Видалення зуба просте",1500,"З анестезією і рекомендаціями з догляду."],
+  ["Видалення зуба мудрості",3800,"Складне видалення, за потреби — з ушиванням."],
+  ["Пластика ясен",5500,"Корекція лінії ясен для естетики посмішки."],
+  ["Розтин абсцесу",2200,"Невідкладна допомога при набряку і болю."],
+  ["Кісткова пластика",12000,"Відновлення об’єму кістки під імплант."]]},
+ {id:"kids",ico:"🧸",name:"Дитяча стоматологія",desc:"Лікування у форматі гри: без страху, сліз і утримання в кріслі.",items:[
+  ["Дитяча консультація",400,"Знайомство з лікарем і огляд у ігровій формі."],
+  ["Лікування молочного зуба",1300,"Кольорова пломба на вибір дитини."],
+  ["Дитяча гігієна",950,"Делікатне чищення і навчання догляду."],
+  ["Герметизація фісур (дитяча)",700,"Захист постійних зубів одразу після прорізування."],
+  ["Сріблення / фторування",500,"Профілактика карієсу молочних зубів."]]}
+];
+const fmt=n=>n.toLocaleString("uk-UA")+" ₴";
+const catsEl=document.getElementById("cats"), listEl=document.getElementById("service-list"), svcSel=document.getElementById("f-service");
+svcSel.innerHTML='<option>Консультація / ще не знаю</option>'+CATS.map(c=>'<optgroup label="'+c.name+'">'+c.items.map(i=>"<option>"+i[0]+"</option>").join("")+"</optgroup>").join("");
+catsEl.innerHTML=CATS.map((c,i)=>{
+  const min=Math.min(...c.items.map(x=>x[1]));
+  return '<a class="cat reveal r-bottom" style="--d:'+(i*0.07)+'s" href="#cat-'+c.id+'"><span class="ico">'+c.ico+'</span><b>'+c.name+'</b><span>від '+fmt(min)+'</span></a>';
+}).join("");
+listEl.innerHTML=CATS.map((c,i)=>{
+  const min=Math.min(...c.items.map(x=>x[1]));
+  return '<article class="catblock reveal '+(i%3===0?"r-left":i%3===1?"r-right":"r-zoom")+'" id="cat-'+c.id+'">'
+   +'<div class="cathead"><span class="num">'+(i+1)+'</span><h3>'+c.ico+" "+c.name+'</h3><span class="from">від '+fmt(min)+'</span></div>'
+   +'<p class="catdesc">'+c.desc+'</p><div class="svc-grid">'
+   +c.items.map(it=>'<div class="svc"><h4>'+it[0]+'</h4><p>'+it[2]+'</p><div class="row"><span class="price"><small>від </small>'+fmt(it[1])+'</span>'
+     +'<button type="button" class="book-mini" data-service="'+it[0]+'">Записатися</button></div></div>').join("")
+   +"</div></article>";
+}).join("");
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".book-mini"); if(!b)return;
+  svcSel.value=b.dataset.service;
+  document.getElementById("book").scrollIntoView({behavior:"smooth"});
+  setTimeout(()=>document.getElementById("f-name").focus({preventScroll:true}),700);
+});
+document.getElementById("marquee").innerHTML=Array(2).fill(CATS.map(c=>"<span>"+c.ico+" "+c.name+"</span>").join("")).join("");
+
+/* ============ ФОН: бульбашки + паралакс глибини ============ */
+const bub=document.getElementById("bubbles");
+for(let i=0;i<16;i++){
+  const s=document.createElement("span"); s.className="bubble";
+  const size=14+Math.random()*64;
+  s.style.cssText="width:"+size+"px;height:"+size+"px;left:"+(Math.random()*96)+"%;bottom:-90px;animation-duration:"+(16+Math.random()*22)+"s;animation-delay:-"+(Math.random()*24)+"s";
+  bub.appendChild(s);
+}
+const orbs=[...document.querySelectorAll(".orb")];
+let tx=0,ty=0,cx=0,cy=0;
+addEventListener("pointermove",e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
+(function loop(){
+  cx+=(tx-cx)*.045; cy+=(ty-cy)*.045;
+  const sc=scrollY;
+  orbs.forEach(o=>{const d=+o.dataset.depth;o.style.transform="translate("+(cx*d)+"px,"+(cy*d - sc*d/220)+"px)"});
+  requestAnimationFrame(loop);
+})();
+
+/* ============ Reveal + лічильники ============ */
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting)return; en.target.classList.add("in"); io.unobserve(en.target);
+  en.target.querySelectorAll("[data-count]").forEach(el=>{
+    const target=+el.dataset.count,suf=el.dataset.suffix||"",t0=performance.now();
+    (function tick(t){const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*e).toLocaleString("uk-UA")+suf;
+      if(p<1)requestAnimationFrame(tick)})(t0);
+  });
+}),{threshold:.14});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* ============ ГРАФІК: місяць / тиждень / день ============ */
+const MONTHS=["січень","лютий","березень","квітень","травень","червень","липень","серпень","вересень","жовтень","листопад","грудень"];
+const MONTHS_G=["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+const DOW=["Пн","Вт","Ср","Чт","Пт","Сб","Нд"];
+const today=new Date(); today.setHours(0,0,0,0);
+let view="month";
+let cursor=new Date(today.getFullYear(),today.getMonth(),1);   // для місяця
+let weekStart=startOfWeek(today);                              // для тижня
+let selected=new Date(today);                                  // обраний день
+let selectedHour=null;
+
+function startOfWeek(d){const x=new Date(d);const shift=(x.getDay()+6)%7;x.setDate(x.getDate()-shift);x.setHours(0,0,0,0);return x}
+function key(d){return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()}
+function hoursFor(d){
+  const dow=d.getDay();
+  if(dow===0)return null;                       // неділя — вихідний
+  const from=dow===6?10:9, to=dow===6?16:20;   // сб 10–16, будні 9–20
+  const arr=[];
+  for(let h=from;h<to;h++){
+    // детермінована «зайнятість» для демо (стабільна між перезавантаженнями)
+    const seed=(d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate())*24+h;
+    const busy=((seed*2654435761)>>>8)%100<42;
+    arr.push({h,busy});
+  }
+  return arr;
+}
+function dayState(d){
+  if(d<today)return{kind:"off",label:"минулий день"};
+  const hs=hoursFor(d);
+  if(!hs)return{kind:"off",label:"вихідний"};
+  const free=hs.filter(x=>!x.busy).length;
+  if(free===0)return{kind:"busy",label:"все зайнято"};
+  return{kind:"free",label:"вільно "+free+" год",free};
+}
+const calZone=document.getElementById("cal-zone"), hoursZone=document.getElementById("hours-zone"),
+      periodLabel=document.getElementById("period-label"), schedTitle=document.getElementById("sched-title");
+
+function render(){
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.view===view));
+  if(view==="month"){
+    schedTitle.textContent="Місяць";
+    periodLabel.textContent=MONTHS[cursor.getMonth()]+" "+cursor.getFullYear();
+    const first=new Date(cursor.getFullYear(),cursor.getMonth(),1);
+    const lead=(first.getDay()+6)%7, days=new Date(cursor.getFullYear(),cursor.getMonth()+1,0).getDate();
+    let html='<div class="cal-head">'+DOW.map(d=>"<div>"+d+"</div>").join("")+'</div><div class="cal">';
+    for(let i=0;i<lead;i++)html+='<div class="day empty"></div>';
+    for(let n=1;n<=days;n++){
+      const d=new Date(cursor.getFullYear(),cursor.getMonth(),n), st=dayState(d);
+      html+='<button type="button" class="day '+st.kind+(key(d)===key(selected)?" sel":"")+(key(d)===key(today)?" today":"")+'" data-day="'+key(d)+'" '+(st.kind==="free"?"":"disabled")+'>'
+        +'<span class="dnum">'+n+'</span><span class="dstate">'+st.label+"</span></button>";
+    }
+    calZone.innerHTML=html+"</div>";
+  }else if(view==="week"){
+    schedTitle.textContent="Тиждень";
+    const end=new Date(weekStart); end.setDate(end.getDate()+6);
+    periodLabel.textContent=weekStart.getDate()+" "+MONTHS_G[weekStart.getMonth()]+" — "+end.getDate()+" "+MONTHS_G[end.getMonth()];
+    let html='<div class="week">';
+    for(let i=0;i<7;i++){
+      const d=new Date(weekStart); d.setDate(d.getDate()+i); const st=dayState(d);
+      html+='<button type="button" class="wday '+st.kind+(key(d)===key(selected)?" sel":"")+'" data-day="'+key(d)+'" '+(st.kind==="free"?"":"disabled")+'>'
+        +'<span class="wd">'+DOW[i]+'</span><span class="wn">'+d.getDate()+'</span><span class="ws">'+st.label+"</span></button>";
+    }
+    calZone.innerHTML=html+"</div>";
+  }else{
+    schedTitle.textContent="День";
+    periodLabel.textContent=selected.getDate()+" "+MONTHS_G[selected.getMonth()]+" "+selected.getFullYear();
+    calZone.innerHTML="";
+  }
+  renderHours();
+}
+function renderHours(){
+  const st=dayState(selected), hs=hoursFor(selected);
+  const title=selected.getDate()+" "+MONTHS_G[selected.getMonth()]+", "+DOW[(selected.getDay()+6)%7];
+  if(!hs||selected<today){hoursZone.innerHTML="<h4>"+title+" — "+st.label+"</h4><p class='sched-note'>Оберіть інший день у графіку вище.</p>";return}
+  hoursZone.innerHTML="<h4>Години на "+title+" · "+st.label+"</h4><div class='hours-grid'>"
+    +hs.map(x=>'<button type="button" class="hour '+(x.busy?"busy":"free")+(selectedHour===x.h?" sel":"")+'" data-hour="'+x.h+'" '+(x.busy?"disabled":"")+">"
+      +String(x.h).padStart(2,"0")+":00<small>"+(x.busy?"зайнято":"вільно")+"</small></button>").join("")
+    +"</div>";
+}
+calZone.addEventListener("click",e=>{
+  const b=e.target.closest("[data-day]"); if(!b)return;
+  const[a,m,d]=b.dataset.day.split("-").map(Number);
+  selected=new Date(a,m,d); selectedHour=null; render();
+  hoursZone.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+hoursZone.addEventListener("click",e=>{
+  const b=e.target.closest("[data-hour]"); if(!b||b.disabled)return;
+  selectedHour=+b.dataset.hour; renderHours();
+  document.getElementById("f-when").value=selected.getDate()+" "+MONTHS_G[selected.getMonth()]+", "+String(selectedHour).padStart(2,"0")+":00";
+});
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.view;render()}));
+document.getElementById("prev").addEventListener("click",()=>shift(-1));
+document.getElementById("next").addEventListener("click",()=>shift(1));
+function shift(dir){
+  if(view==="month")cursor=new Date(cursor.getFullYear(),cursor.getMonth()+dir,1);
+  else if(view==="week")weekStart.setDate(weekStart.getDate()+dir*7);
+  else{selected.setDate(selected.getDate()+dir);selectedHour=null}
+  render();
+}
+render();
+
+/* ============ ФОРМА (демо) ============ */
+document.getElementById("book-form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=document.getElementById("f-name").value.trim(),
+        phone=document.getElementById("f-phone").value.trim(),
+        when=document.getElementById("f-when").value.trim(),
+        msg=document.getElementById("form-msg");
+  msg.style.display="block";
+  if(name.length<2){msg.textContent="⚠️ Вкажіть, будь ласка, ваше ім’я.";return}
+  if(phone.replace(/\D/g,"").length<10){msg.textContent="⚠️ Перевірте номер телефону — потрібно щонайменше 10 цифр.";return}
+  msg.textContent="✅ Дякуємо, "+name+"! Заявка прийнята"+(when?" на "+when:"")+". Це демо: у робочій версії адміністратор отримає її в Telegram/CRM і зателефонує на "+phone+".";
+  e.target.querySelectorAll("input,textarea").forEach(i=>{if(i.id!=="f-when")i.value=""});
+});
+</script>
+</body>
+</html>
