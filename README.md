@@ -1,1 +1,5 @@
-# nezdola00-cpu.github.io
+# Каталог демо-сайтів
+
+Вітрина: https://nezdola00-cpu.github.io/
+
+37 демо-сайтів для малого бізнесу за нішами, 5 безкоштовних. Контакт: https://t.me/bohdanello11
